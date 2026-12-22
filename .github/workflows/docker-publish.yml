@@ -1,0 +1,266 @@
+name: Build and publish Docker image
+
+# Every push is checked; only a push to main is published (and then deployed by Watchtower).
+# If any check fails, nothing is published and the NAS keeps running the current version.
+on:
+  push:
+    branches: [ "**" ]
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Check the code compiles
+        run: |
+          python3 -m py_compile app/*.py scripts/*.py
+          for f in app/static/*.js; do node --check "$f"; done
+
+      - name: Run the unit tests
+        run: python3 scripts/test_naming.py
+
+      - name: Work out short commit SHA
+        run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build the image (not published yet)
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          load: true
+          tags: cardforge:test
+          build-args: |
+            APP_VERSION=${{ env.SHORT_SHA }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Start it and run the smoke test and the poster template, template store and font check tests
+        run: |
+          docker run -d --name cf-test -e SETUP_CODE=smoketest -p 8765:8765 cardforge:test
+          docker cp scripts/smoke_test.py cf-test:/tmp/smoke_test.py
+          # the ten site and video-frame plugins are not in the image; the tests that need them load them from here
+          docker cp external-plugins cf-test:/tmp/external-plugins
+          docker cp scripts/extplugins.py cf-test:/tmp/extplugins.py
+          docker cp scripts/build_external_plugins.py cf-test:/tmp/build_external_plugins.py
+          docker exec -e SETUP_CODE=smoketest cf-test python /tmp/smoke_test.py http://localhost:8765
+          docker cp scripts/test_postertemplates.py cf-test:/tmp/test_postertemplates.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_postertemplates.py
+          docker cp scripts/test_templatestore.py cf-test:/tmp/test_templatestore.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_templatestore.py
+          docker cp scripts/test_fontcheck.py cf-test:/tmp/test_fontcheck.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_fontcheck.py
+          docker cp scripts/test_saveplaces.py cf-test:/tmp/test_saveplaces.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_saveplaces.py
+          docker cp scripts/test_settingsio.py cf-test:/tmp/test_settingsio.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_settingsio.py
+          docker cp scripts/test_season_word.py cf-test:/tmp/test_season_word.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_season_word.py
+          docker cp scripts/test_nofile.py cf-test:/tmp/test_nofile.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_nofile.py
+          docker cp scripts/test_logoremove.py cf-test:/tmp/test_logoremove.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_logoremove.py
+          docker cp scripts/test_logoapi.py cf-test:/tmp/test_logoapi.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_logoapi.py
+          docker cp scripts/test_speedups.py cf-test:/tmp/test_speedups.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_speedups.py
+          docker cp scripts/test_previewlookup.py cf-test:/tmp/test_previewlookup.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_previewlookup.py
+          docker cp scripts/test_warm.py cf-test:/tmp/test_warm.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_warm.py
+          docker cp scripts/test_overlaywindow.py cf-test:/tmp/test_overlaywindow.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_overlaywindow.py
+          docker cp scripts/test_bevel.py cf-test:/tmp/test_bevel.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_bevel.py
+          docker cp scripts/test_ffmpegtool.py cf-test:/tmp/test_ffmpegtool.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_ffmpegtool.py
+          docker cp scripts/test_previewstale.py cf-test:/tmp/test_previewstale.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_previewstale.py
+          docker cp scripts/test_fanartlogo.py cf-test:/tmp/test_fanartlogo.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_fanartlogo.py
+          docker cp scripts/test_databackup.py cf-test:/tmp/test_databackup.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_databackup.py
+          docker cp scripts/test_cardfilecheck.py cf-test:/tmp/test_cardfilecheck.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_cardfilecheck.py
+          docker cp scripts/test_saveone_baseline.py cf-test:/tmp/test_saveone_baseline.py
+          docker cp scripts/saveone_baseline.json cf-test:/tmp/saveone_baseline.json
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_saveone_baseline.py
+          docker cp scripts/test_saveplan.py cf-test:/tmp/test_saveplan.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_saveplan.py
+          docker cp scripts/test_templateresave.py cf-test:/tmp/test_templateresave.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_templateresave.py
+          docker cp scripts/test_saveplan_cost.py cf-test:/tmp/test_saveplan_cost.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_saveplan_cost.py
+          docker cp scripts/test_template_thumbs.py cf-test:/tmp/test_template_thumbs.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_template_thumbs.py
+          docker cp scripts/test_font_preview.py cf-test:/tmp/test_font_preview.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_font_preview.py
+          docker cp scripts/test_overlay_order.py cf-test:/tmp/test_overlay_order.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_overlay_order.py
+          docker cp scripts/test_asset_thumb.py cf-test:/tmp/test_asset_thumb.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_asset_thumb.py
+          docker cp scripts/test_gradient_box.py cf-test:/tmp/test_gradient_box.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_gradient_box.py
+          docker cp scripts/test_activitylog.py cf-test:/tmp/test_activitylog.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_activitylog.py
+          docker cp scripts/test_imgcache_clear.py cf-test:/tmp/test_imgcache_clear.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_imgcache_clear.py
+          docker cp scripts/test_lightlookup.py cf-test:/tmp/test_lightlookup.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_lightlookup.py
+          docker cp scripts/test_silent_logs.py cf-test:/tmp/test_silent_logs.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_silent_logs.py
+          docker cp scripts/test_cardkeys.py cf-test:/tmp/test_cardkeys.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_cardkeys.py
+          docker cp scripts/test_titlefont.py cf-test:/tmp/test_titlefont.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_titlefont.py
+          docker cp scripts/test_seasontemplates.py cf-test:/tmp/test_seasontemplates.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_seasontemplates.py
+          docker cp scripts/test_subline.py cf-test:/tmp/test_subline.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_subline.py
+          docker cp scripts/test_update_keeps_data.py cf-test:/tmp/test_update_keeps_data.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_update_keeps_data.py
+          docker cp scripts/test_update_keeps_settings.py cf-test:/tmp/test_update_keeps_settings.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_update_keeps_settings.py
+          docker cp scripts/test_folders_migration.py cf-test:/tmp/test_folders_migration.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_folders_migration.py
+          docker cp scripts/test_mediuxread.py cf-test:/tmp/test_mediuxread.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_mediuxread.py
+          docker cp scripts/test_mediaserver.py cf-test:/tmp/test_mediaserver.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_mediaserver.py
+          docker cp scripts/test_setup.py cf-test:/tmp/test_setup.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_setup.py
+          docker cp scripts/test_template_warm.py cf-test:/tmp/test_template_warm.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_template_warm.py
+          docker cp scripts/test_scaledrender.py cf-test:/tmp/test_scaledrender.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_scaledrender.py
+          docker cp scripts/test_csrf.py cf-test:/tmp/test_csrf.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_csrf.py
+          docker cp scripts/test_auth.py cf-test:/tmp/test_auth.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_auth.py
+          docker cp scripts/test_restart.py cf-test:/tmp/test_restart.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_restart.py
+          docker cp scripts/test_names.py cf-test:/tmp/test_names.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_names.py
+          docker cp scripts/test_sharedfonts.py cf-test:/tmp/test_sharedfonts.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_sharedfonts.py
+          docker cp scripts/test_specials_row.py cf-test:/tmp/test_specials_row.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_specials_row.py
+          docker cp scripts/test_pushroutes.py cf-test:/tmp/test_pushroutes.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_pushroutes.py
+          docker cp scripts/test_plugins.py cf-test:/tmp/test_plugins.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_plugins.py
+          docker cp scripts/test_pluginzip.py cf-test:/tmp/test_pluginzip.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_pluginzip.py
+          docker cp scripts/test_plugindev.py cf-test:/tmp/test_plugindev.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_plugindev.py
+          docker cp scripts/test_apipage.py cf-test:/tmp/test_apipage.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_apipage.py
+          docker cp scripts/test_setup_plugins.py cf-test:/tmp/test_setup_plugins.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_setup_plugins.py
+          docker cp scripts/test_external_plugins.py cf-test:/tmp/test_external_plugins.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_external_plugins.py
+          docker cp scripts/test_pleximages.py cf-test:/tmp/test_pleximages.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_pleximages.py
+          docker cp scripts/test_pluginsafety.py cf-test:/tmp/test_pluginsafety.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_pluginsafety.py
+          docker cp scripts/test_plugin_kinds.py cf-test:/tmp/test_plugin_kinds.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_plugin_kinds.py
+          docker cp scripts/test_plugin_block.py cf-test:/tmp/test_plugin_block.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_plugin_block.py
+          docker cp scripts/test_imagesources.py cf-test:/tmp/test_imagesources.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_imagesources.py
+          docker cp scripts/test_imgcache_size.py cf-test:/tmp/test_imgcache_size.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_imgcache_size.py
+          docker cp scripts/test_label_colours.py cf-test:/tmp/test_label_colours.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_label_colours.py
+          docker cp scripts/test_posterticks.py cf-test:/tmp/test_posterticks.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_posterticks.py
+          docker cp scripts/test_stillalts.py cf-test:/tmp/test_stillalts.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_stillalts.py
+          docker cp scripts/test_stillstidy.py cf-test:/tmp/test_stillstidy.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_stillstidy.py
+          docker cp scripts/test_templatebackup.py cf-test:/tmp/test_templatebackup.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_templatebackup.py
+          docker cp scripts/test_uk_series.py cf-test:/tmp/test_uk_series.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_uk_series.py
+          docker cp scripts/test_mainhelpers.py cf-test:/tmp/test_mainhelpers.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_mainhelpers.py
+          docker cp scripts/test_routes.py cf-test:/tmp/test_routes.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_routes.py
+          docker cp scripts/test_routes_basic.py cf-test:/tmp/test_routes_basic.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_routes_basic.py
+          docker cp scripts/test_pathmap.py cf-test:/tmp/test_pathmap.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_pathmap.py
+          docker cp scripts/test_modulelinks.py cf-test:/tmp/test_modulelinks.py
+          docker exec -w /tmp -e PYTHONPATH=/srv cf-test python /tmp/test_modulelinks.py
+          docker cp scripts/render_refs cf-test:/tmp/render_refs
+          docker cp scripts/test_render_refs.py cf-test:/tmp/test_render_refs.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /tmp/test_render_refs.py
+          # these tests find their files relative to the scripts folder (../app, ../external-plugins), so they run from /srv/scripts
+          docker cp scripts cf-test:/srv/scripts
+          docker cp external-plugins cf-test:/srv/external-plugins
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_appletv_storefront.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_autoposters.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_autoscope.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_default_refresh.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_exportall.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_filmlibrary.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_logcondense.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_logodetect.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_plugin_kit_export.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_pluginreplace.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_pluginstate.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_preview_pluginlayout.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_pulljob.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_savequality.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_seasonreads.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_sidebars.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_templatezip_import.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_texturetile.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_titlecards.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_titlecards_video.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_tour.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_verboselog.py
+          docker exec -w /srv -e PYTHONPATH=/srv cf-test python /srv/scripts/test_webclient.py
+
+      - name: Show the app's log if the smoke test failed
+        if: failure()
+        run: docker logs cf-test || true
+
+      - name: Log in to GitHub Container Registry
+        if: github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish
+        if: github.ref == 'refs/heads/main'
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          # :latest is what the NAS pulls; the sha- tag gives every build its
+          # own permanent name, so you can see exactly which one is running
+          # (and roll back to it with the "Roll back" workflow).
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ env.SHORT_SHA }}
+          build-args: |
+            APP_VERSION=${{ env.SHORT_SHA }}
+          labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          # Same build as the one just tested, so this comes straight from the cache.
+          cache-from: type=gha

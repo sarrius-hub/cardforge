@@ -1,0 +1,26 @@
+{
+  "id": "titlecards",
+  "name": "Title card frames",
+  "version": "1.0",
+  "api": 1,
+  "provides": [
+    "Finds title cards in an episode’s video, as a still picture or as the typed episode title. You choose the method for each show."
+  ],
+  "changes": [
+    {
+      "version": "1.0",
+      "items": [
+        "First version."
+      ]
+    }
+  ],
+  "permissions": [
+    "media-files",
+    "commands",
+    "data-files",
+    "page"
+  ],
+  "scripts": [
+    "titlecards.js"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "bbc",
+  "name": "BBC",
+  "version": "1.0",
+  "api": 1,
+  "provides": [
+    "Finds episode pictures on BBC."
+  ],
+  "changes": [
+    {
+      "version": "1.0",
+      "items": [
+        "First version."
+      ]
+    }
+  ],
+  "permissions": [
+    "network",
+    "data-files"
+  ]
+}

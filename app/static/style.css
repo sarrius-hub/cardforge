@@ -1,0 +1,1949 @@
+/* web font served by CardForge itself: Allo (variable: weight 400–800 and optical size; roundness fixed at its default 50 to keep the file small. SIL Open Font License, see fonts/Allo-OFL.txt) */
+@font-face{font-family:Allo;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/allo-variable-1.0-w400-800.woff2) format('woff2')}
+:root{
+  --bg:#0a0b0f;--bg2:#101218;--card:#15171e;--card2:#1c1f28;--glass:#0a0b0fcc;--glass-blur:blur(14px);--line:#ffffff14;--line2:#ffffff26;
+  --text:#eef0f4;--muted:#8b91a1;--heading:#9aa0ae;--accent:#5b8cff;--accent2:#a46bff;--ok:#36c98e;--warn:#f0b44c;--bad:#ef5f5f;
+  --grad:linear-gradient(135deg,#5b8cff,#a46bff);--r:14px;--shadow:0 18px 40px -12px #000d;
+  --guide:#ff4fa3; /* the alignment guide lines and distances in the image editors */
+  --lift:inset 0 1px 0 #ffffff0d;--display:Allo,system-ui,sans-serif;
+  --rond:50; /* Allo's roundness: 0 sharp, 50 friendly (its default), 100 round */
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Allo,system-ui,Segoe UI,Roboto,sans-serif;font-variation-settings:"ROND" var(--rond)}
+/* --z: the page zoom, set by fitZoom() in app.js: 1 up to 2560px wide, then growing with the width to 1.5 at 3840px. Sizes measured from the
+   window (vh, vw) are still divided by it, and menus placed at the pointer use pageZoom(), so a zoom can come back */
+:root{--z:1}
+a{color:inherit;text-decoration:none}
+svg{width:18px;height:18px;fill:currentColor}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}
+input,select,textarea{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:8px 10px;font:inherit;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+input[type=color]{padding:2px;width:44px;height:34px}
+input[type=range]{padding:0;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+/* every on/off setting is a switch; boxes that pick items (cards, PSDs to import, parts of a poster set) stay tick boxes */
+input[type=checkbox]:not(.pick):not(.tickbox){appearance:none;-webkit-appearance:none;flex:none;position:relative;width:42px;height:24px;margin:0;padding:0;border:0;border-radius:99px;background:var(--line2);cursor:pointer;transition:background .15s}
+input[type=checkbox]:not(.pick):not(.tickbox)::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0006;transition:transform .15s}
+input[type=checkbox]:not(.pick):not(.tickbox):checked{background:var(--accent)}
+input[type=checkbox]:not(.pick):not(.tickbox):checked::after{transform:translateX(18px)}
+input[type=checkbox]:not(.pick):not(.tickbox):disabled{opacity:.45;cursor:default}
+input[type=checkbox]:not(.pick):not(.tickbox):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Tick boxes (a choice from a list): soft rounded squares, 35% corners. Switches are the rule above. Size comes from the place they sit in. */
+input[type=checkbox].tickbox{appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;margin:0;padding:0;border:2px solid var(--line2);border-radius:35%;background:var(--bg2) center/70% no-repeat;cursor:pointer}
+input[type=checkbox].tickbox:checked{background-color:var(--accent);border-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+input[type=checkbox].tickbox:disabled{opacity:.45;cursor:default}
+input[type=checkbox].tickbox:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){input[type=checkbox]:not(.pick):not(.tickbox),input[type=checkbox]:not(.pick):not(.tickbox)::after{transition:none}}
+button,.btn{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+button:hover,.btn:hover{border-color:var(--line2);background:#2a2f3c}
+.primary{background:var(--accent);border:0;color:#fff;font-weight:600;box-shadow:0 4px 16px #5b8cff40}
+.primary:hover{filter:brightness(1.1);background:var(--accent)}
+.ghost{background:transparent}
+.chip{padding:5px 12px;border-radius:999px;font-size:12px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 20px;background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:19px;letter-spacing:.2px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.brand .mark{width:34px;height:34px;filter:drop-shadow(0 4px 10px #5b8cff55)}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.search{position:relative;flex:1;max-width:560px;display:flex;align-items:center}
+.search svg{position:absolute;left:12px;fill:var(--muted)}
+.search input{width:100%;padding-left:38px;border-radius:999px;background:var(--card)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:7px 12px;border-radius:999px;color:var(--muted);font-weight:500}
+.nav a.on,.nav a:hover{color:var(--text);background:var(--card2)}
+.dropdown{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);max-height:calc(65vh / var(--z));overflow:auto;box-shadow:var(--shadow);padding:6px}
+.dropdown .it{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:14px;cursor:pointer}
+.dropdown .it:hover{background:var(--card2)}
+.dropdown img{width:32px;height:48px;object-fit:cover;border-radius:8px;background:var(--bg2)}
+.bottomnav{display:none}
+
+main{padding:20px;max-width:1600px;margin:0 auto}
+h1{font-size:26px;margin:4px 0 14px;font-weight:800}
+h2{font-size:18px;margin:18px 0 10px}
+
+/* library */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat b{display:block;font-size:26px;font-weight:800}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.grid>p.muted,.grid>div.muted{grid-column:1/-1}  /* a note in a grid (nothing found, searching…) spans the whole row */
+.poster{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.poster:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.poster img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:var(--bg2)}
+.noposter{aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:700;color:var(--muted);background:linear-gradient(160deg,#232838,#14161c)}
+.poster .meta{padding:8px 10px 10px}
+.poster .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:5px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.bar.stills i{background:var(--warn)}
+.badge{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:#000a;backdrop-filter:blur(6px)}
+.badge.done{background:var(--ok);color:#03140c;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:24px;height:24px;padding:0;border-radius:50%;line-height:1}.badge.progress{background:var(--accent);color:#fff}.badge.posters,.badge.ignored{background:#555}
+
+/* show */
+.hero{position:relative;border-radius:14px;overflow:hidden;margin-bottom:16px;border:1px solid var(--line)}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center 25%;filter:blur(2px) brightness(.45);transform:scale(1.05)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0f13 10%,#0e0f1300 70%)}
+.hero .in{position:relative;display:flex;gap:20px;padding:22px;align-items:flex-end}
+.hero img.p{width:120px;border-radius:14px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:30px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:#ffffff1a;border:1px solid #ffffff22}
+.pill.net{background:var(--accent-fill);border:0}
+.tip{background:#5b8cff1a;border:1px solid #5b8cff44;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:13px}
+.seasons{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.seasons button{flex-direction:column;gap:0;padding:6px 14px;line-height:1.2}
+.seasons button small{font-size:10px;color:var(--muted)}
+.seasons button.on{background:var(--accent);border-color:var(--accent)}
+.seasons button.on small{color:#e6ecff}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ep{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;position:relative;transition:transform .15s}
+.ep:hover{transform:translateY(-2px);border-color:var(--line2)}
+.ep .img{aspect-ratio:16/9;background:var(--bg2) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+.ep .m{padding:8px 10px}
+.ep .code{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.4px}
+.ep .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep .fchg{font-size:11px;line-height:1.3;color:var(--warn);margin-top:2px}
+.ep .sel{position:absolute;top:8px;left:8px;width:22px;height:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.form label,.form .flabel{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+.form label.row{flex-direction:row;align-items:center;color:var(--text);font-size:14px}
+.order{display:flex;gap:6px;flex-wrap:wrap}
+.order .chip{cursor:grab}
+
+/* editor */
+.editor{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.stage{position:relative;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:var(--shadow);touch-action:none;user-select:none}
+.stage img{display:block;width:100%;height:auto;pointer-events:none}
+.stage .gridlines{position:absolute;inset:0;pointer-events:none;opacity:.35;width:100%;height:100%}
+/* a new preview is on its way and slow (over 150 ms): a thin line along the stage's top edge (nothing moves; the stage has aria-busy) */
+.stage[aria-busy="true"]::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:7;pointer-events:none;background:var(--grad) no-repeat;background-size:35% 100%;animation:stagebusy 1.1s ease-in-out infinite}
+@keyframes stagebusy{from{background-position:-35% 0}to{background-position:135% 0}}
+@media (prefers-reduced-motion:reduce){.stage[aria-busy="true"]::before{animation:none;background-size:100% 100%;opacity:.7}}
+/* the Grid options dropdown button (all three image editors) is a .menubtn; .gridhead is its row in the template and poster editors */
+.handle{position:absolute;border:1.5px dashed #ffffffaa;border-radius:4px;cursor:move;touch-action:none}
+.handle:hover{border-color:#fff;background:#ffffff10}
+.handle.sel{border:2px solid var(--accent);background:#5b8cff18}
+.handle span{position:absolute;top:-20px;left:-2px;font-size:10px;background:var(--accent);color:#fff;padding:1px 6px;border-radius:4px;white-space:nowrap}
+.warn{background:#3b2d12;color:var(--warn);border-radius:14px;padding:8px 12px;font-size:12px;margin-top:10px;white-space:pre-line}
+.side{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:sticky;top:76px;max-height:calc(calc(100vh / var(--z)) - 96px);display:flex;flex-direction:column}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--bg2)}
+.tabs button{flex:1;border:0;border-radius:0;background:transparent;color:var(--muted);padding:12px 6px;justify-content:center}
+.tabs button.on{color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+.tabbody{padding:14px;overflow:auto}
+.fld{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:center;margin:6px 0}
+.fld>label{font-size:12px;color:var(--muted)}
+.fld input:not([type=checkbox]):not([type=color]),.fld select{width:100%}
+.pair{display:flex;gap:6px;align-items:center}.pair>*{flex:1;min-width:0}
+/* template editor: the settings under the card, in boxes of related settings, side by side where there's room */
+.adjgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(300px,45%)),1fr));gap:12px;margin:10px 0;align-items:stretch}  /* at most 2 columns; a box left alone on the last row takes the whole row */
+.adjgroups>:last-child:nth-child(odd),.adjswitches>:last-child:nth-child(odd){grid-column:1/-1}
+.adjgroups>.row{grid-column:1/-1;align-self:start;margin:0}
+.adjswitches{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(240px,45%)),1fr));gap:12px;align-items:start;min-width:0}  /* Outline, Drop shadow, Glow: short boxes while off; two across and the last one full width, never one alone */
+.adjbox,.edgroup,.grp{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}  /* a box of settings, one look in all editors: card template Adjust (.adjbox), single-episode card editor (.edgroup), poster editors (.grp) */
+.adjbox,.edgroup{display:flex;flex-direction:column;gap:10px}
+.adjbox>.sec,.edgroup>.sec,.grp .hd{font-size:11px;text-transform:uppercase;font-weight:700;color:var(--heading);letter-spacing:.12em;margin:0}  /* the box heading */
+.adjbox .form.tight{gap:10px}
+.adjbox>.row{margin:0}
+.adjchecks{display:flex;flex-wrap:wrap;gap:8px 20px}  /* the texture size: its own line in the Texture row, so it fits the column */
+.grp{margin:10px 0}
+.grp .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:6px}
+.grp .hd label,.grp .hd button,.grp .hd input,.grp .hd select{text-transform:none;letter-spacing:normal;font-weight:400;font-size:13px;color:var(--text)}
+.warntext{color:var(--warn)}
+.warntext a.warnlink{text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.swrow.plain{padding:8px 0}  /* a switch row outside a bordered list */  /* poster editor: Snap and grid, under the tabs' options */
+.grp .hd button{padding:3px 8px;font-size:12px}
+.sec{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:16px 0 6px;font-weight:700}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}
+.cand{border-radius:14px;overflow:hidden;cursor:pointer;border:2px solid transparent;background:var(--bg2)}
+.cand:hover{border-color:var(--accent)}
+.cand.cur{border-color:var(--ok)}
+.cand img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.cand .altmark{color:var(--accent);font-weight:700}
+.cand div{font-size:10px;line-height:1.3;padding:3px 6px;color:var(--muted);white-space:normal;overflow-wrap:anywhere}
+.cand .plugtag{display:block;width:fit-content;max-width:100%;margin:2px 0 0;white-space:normal;overflow-wrap:anywhere;font-size:10px;padding:0 6px;border-radius:14px}
+.cands .note{grid-column:1/-1}
+@media (prefers-reduced-motion:reduce){.cands .spin{animation:none}}
+.upload{position:relative;overflow:hidden}
+.upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.cols{columns:3 220px;list-style:none;padding:0}
+.cols li{padding:3px 0}
+
+.modal{position:fixed;inset:0;background:#000c;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:min(1400px,calc(96vw / var(--z)));max-height:calc(92vh / var(--z));overflow:auto;padding:18px;position:relative;box-shadow:var(--shadow)}
+.modal .x{position:sticky;top:-8px;z-index:30;display:block;width:36px;height:36px;box-sizing:border-box;margin:-8px -8px -28px auto;padding:0;border-radius:50%;justify-content:center}  /* stays in view while the sheet scrolls; takes no room, so the heading starts where it always did */
+/* the Cancel / Save / Close row of a pop-up: pinned to the foot of the sheet while it scrolls (a sticky bottom is measured inside the sheet's 18px padding, so -18px reaches the edge) */
+.modal .sheetfoot{position:sticky;bottom:-18px;z-index:6;margin:14px -18px -18px;padding:10px 18px calc(10px + var(--safe-b,0px));background:var(--card);border-top:1px solid var(--line);border-radius:0 0 14px 14px}
+@media (max-width:760px){.modal .sheetfoot{border-radius:0}}
+.modal img{max-width:100%;border-radius:14px}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;max-width:min(480px,calc(90vw / var(--z)));white-space:pre-wrap;z-index:110;box-shadow:var(--shadow);font-size:13px}
+/* the one loading wheel (buttons, toasts, "Loading…" lines): a fixed square that never shrinks or stretches inside a flex row, so it stays a true circle */
+.spin{display:inline-block;box-sizing:border-box;flex:none;width:14px;height:14px;min-width:14px;min-height:14px;max-width:14px;max-height:14px;aspect-ratio:1/1;border:2px solid var(--line2);border-top-color:var(--accent);border-radius:50%;transform-origin:50% 50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media (max-width:1100px){.editor{grid-template-columns:1fr}.side{position:static;max-height:none}}
+@media (max-width:760px){
+  .topbar{padding:8px 12px;gap:10px}.nav{display:none}.brand{font-size:17px}.brand .mark{width:30px;height:30px}
+  main{padding:12px 12px calc(76px + var(--safe-b))}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#14161cf2;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--safe-b))}
+  .bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted);padding:4px}
+  .bottomnav a svg{width:22px;height:22px}
+  .bottomnav a.on{color:var(--text)}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
+  .eps{grid-template-columns:1fr 1fr;gap:10px}
+  .hero .in{padding:14px;gap:12px}.hero img.p{width:78px}.hero h1{font-size:20px}
+  .toast{left:12px;right:12px;bottom:auto;top:calc(6px + env(safe-area-inset-top,0px))}
+  .fld{grid-template-columns:90px 1fr}
+  h1{font-size:22px}
+  .stage .handle span{font-size:9px}
+}
+
+/* simple flow */
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toolbar .sbox{flex:1;min-width:200px;max-width:380px}
+/* search boxes: a circled cancel button inside the right-hand end (see clearable() in app.js); the browser's own clear mark is hidden so it looks the same everywhere */
+.sbox{position:relative;display:flex;align-items:center;min-width:0}
+.sbox input{flex:1;min-width:0;width:100%;padding-right:40px}
+.sbox input[type=search]{border-radius:999px;-webkit-appearance:none;appearance:none}
+.sbox input[type=search]::-webkit-search-cancel-button,.sbox input[type=search]::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.sclear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;min-height:0;padding:0;border-radius:50%;justify-content:center;background:var(--muted);color:var(--bg);border:0;box-shadow:none}
+.sclear:hover{background:var(--text);color:var(--bg);border:0}
+.sclear:active:not(:disabled){transform:translateY(-50%) scale(.92);background:var(--text);border:0}
+.sclear[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.sclear,.sclear:active:not(:disabled){transition:none}.sclear:active:not(:disabled){transform:translateY(-50%)}}
+.sclear .ic svg{width:12px;height:12px;stroke-width:2.6}
+@media (pointer:coarse){.sclear::before{content:'';position:absolute;inset:-9px}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.row.wrap{flex-wrap:wrap}.row.end{justify-content:flex-end;margin-top:14px}
+.row select{flex:1;min-width:0}
+/* Find font: its own layer above an editor */
+.modal.ffind{z-index:55}  /* the pop-up styles (.modal), above the editor's own pop-up */
+.modal .sheet.ffsheet{width:min(820px,calc(96vw / var(--z)))}
+.ffpic{position:relative;display:block;width:fit-content;max-width:100%;margin:8px auto;cursor:crosshair;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;line-height:0}
+.ffpic img{display:block;max-width:100%;max-height:calc(45vh / var(--z));width:auto;height:auto;border-radius:14px;background:repeating-conic-gradient(#ffffff10 0 25%,transparent 0 50%) 0 0/16px 16px}
+.ffbox{position:absolute;border:2px solid var(--accent);background:#7c6cff22;border-radius:4px;box-shadow:0 0 0 9999px #0007;pointer-events:none}
+.ffpic{overflow:hidden;border-radius:14px}
+.ffempty{border:1px dashed var(--line2);border-radius:14px;padding:28px 16px;text-align:center;margin:8px 0}
+.ffres{margin-top:6px}
+.ffrom{text-align:center;margin:-2px 0 6px}
+.ffmine{position:sticky;top:-18px;z-index:2;margin:0 -18px;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 8px 16px -10px #000}
+.ffmine img{display:block;max-width:100%;max-height:72px;margin:0 auto;border-radius:8px}
+.ffrow{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ffrow>img{width:100%;background:#fff;border-radius:8px;padding:6px}
+.fftitle{font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ffrow .row{margin:6px 0 0}
+.ffhead{align-items:center;gap:10px;margin:16px 0 6px}.ffhead .sec{margin:0}
+.ffsets{display:flex;flex-wrap:wrap;gap:8px}.ffsets .ffset{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:56px;padding:6px 16px;font-size:16px;font-weight:600}  /* Find font's ABC / abc / 123: three touch-sized buttons, .chip.on is the chosen one */
+@media (prefers-reduced-motion:reduce){.ffsets .ffset{transition:none}}
+.pill.free{background:color-mix(in srgb,var(--ok) 15%,transparent);border-color:color-mix(in srgb,var(--ok) 33%,transparent)}
+@media (max-width:760px){.modal .sheet.ffsheet{width:100vw}.ffrow{grid-template-columns:minmax(0,1fr)}}
+/* Find font on a desktop screen: a moderately wider dialog and bigger font samples (phones and iPads keep the sizes above; Check font keeps its own) */
+@media (min-width:1280px){
+  .ffind:not(.fcheck) .sheet.ffsheet{width:min(1000px,calc(92vw / var(--z)))}
+  .ffind:not(.fcheck) .ffrow{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;padding:12px 0}
+  .ffind:not(.fcheck) .ffrow>img{padding:10px 16px;border-radius:14px}
+  .ffind:not(.fcheck) .ffpic img{max-height:calc(300px / var(--z))}
+  .ffind:not(.fcheck) .ffmine img{max-height:90px}
+}
+@media (min-width:1800px){
+  .ffind:not(.fcheck) .sheet.ffsheet{width:min(1100px,calc(92vw / var(--z)))}
+  .ffind:not(.fcheck) .ffrow{grid-template-columns:minmax(0,480px) minmax(0,1fr)}
+}
+.copyrow{align-items:stretch}.copyrow input{flex:1;min-width:0}  /* the Copy button as tall as the box beside it */
+.check{display:flex!important;flex-direction:row!important;gap:6px;align-items:center}
+.danger{color:#ffb4b4}.danger:hover{border-color:var(--bad)}
+select.bad{border-color:var(--bad)}
+.back{color:#c9d3ff;font-size:13px}
+.pill.link:hover{background:#ffffff33}
+.infonote{background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 27%,transparent);border-radius:14px;padding:8px 12px;margin:8px 0;font-size:13px}  /* an information note (it was .tip, which the tooltip rule hid) */
+.fontwarn{border:1px solid #6b5320;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:13px;white-space:normal}  /* the missing-font note (it was .tip.warn, which the tooltip rule hid) */
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:12px}
+/* the Templates panel (show page → Settings): Main template, Other templates (chips and Add template), a template per season */
+.tplbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.tplbar>.sec{margin:0}
+.tplbar .tplblk{flex:1 1 100%;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tplbar .tplblk>b{font-size:13px}
+.tplbar .tplblk>select{width:100%;max-width:420px}
+.tplbar .tplextras{margin:0;align-items:center}
+.tplbar .tplseasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:8px 12px}
+.tplbar .tplseasons label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+.tplbar .tplseasons select{width:100%;min-width:0}
+.tplbar>div:empty{display:none}
+.tplbar>:not(.sec):not(.row):not(.tplextras){flex-basis:100%}  /* anything else in the bar: its own line */
+/* seasons: an even grid that fills the box (phones: one scrolling row, below) */
+.steps .seasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.steps .seasons button,.steps .seasons button:has(.sposter){width:auto;min-width:0}
+.steps .seasons{margin:0}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+.actions>.panel{flex-basis:100%}
+.eps .img{display:flex;align-items:center;justify-content:center}
+.eps .img img{width:100%;height:100%;object-fit:cover;display:block}
+.eps .img img:not([src]){visibility:hidden}  /* a thumbnail waiting for its turn draws nothing, not an empty picture box */
+.stage{margin-bottom:10px}
+.stage.empty{aspect-ratio:16/9;background:var(--bg2)}
+.stage.empty::after{content:"Choose an image below";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.modal .sheet{width:min(980px,96vw)}
+.form.tight{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.form.tight.sl{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}  /* with sliders: their labels need the room */
+.form.tight.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.form.tight.one{grid-template-columns:minmax(0,1fr)}
+.form.tight>.wide{grid-column:1/-1}
+.list li .grow{overflow:hidden;text-overflow:ellipsis}
+.panel+.panel{margin-top:12px}
+#view>.panel{margin-bottom:12px}
+@media (max-width:760px){.steps{grid-template-columns:1fr}.modal{padding:0;align-items:flex-end}.modal .sheet{width:100vw;max-width:100vw;border-radius:14px 14px 0 0;max-height:94vh}}
+
+.ctxmenu{position:fixed;z-index:70;background:var(--card2);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.ctxin{min-width:210px;padding:6px;display:flex;flex-direction:column;transform-origin:top center;max-height:inherit;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* a button whose menu is open stays in view, pressed (bloomOpen in app.js) */
+button.menu-open:not(.primary){background:var(--card2);border-color:var(--line2);box-shadow:inset 0 1px 3px #0006}
+button.primary.menu-open{filter:brightness(.88)}
+.ctxmenu .hd{font-size:12px;color:var(--muted);padding:4px 8px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.ctxmenu button{border:0;background:transparent;justify-content:flex-start;padding:8px 10px;border-radius:8px}
+.ctxmenu button:hover{background:#ffffff14}
+.poster{-webkit-touch-callout:none;user-select:none}
+.chips .chip.on{display:inline-flex;align-items:center;gap:2px}
+
+.ep .pick{position:absolute;top:8px;left:8px;width:20px;height:20px;z-index:2;opacity:.75}
+.ep:hover .pick,.ep.picked .pick{opacity:1}
+.ep.picked{outline:2px solid var(--accent);outline-offset:-2px}
+.bulkbar{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:40;display:flex;gap:6px;align-items:center;
+  background:var(--card2);border:1px solid var(--line2);border-radius:999px;padding:6px;box-shadow:var(--shadow);max-width:calc(100vw - 24px)}
+.bulkbar button{border-radius:999px;white-space:nowrap}
+.bulkbar .bulkcount{font-weight:600;background:transparent;border-color:transparent}
+.bulkbar .bulkcount .ic:last-child svg{width:14px;height:14px;opacity:.8;transform:rotate(180deg)}  /* ▴: its menu opens upwards */
+@media (max-width:760px){.bulkbar{bottom:calc(72px + var(--safe-b))}}  /* above the tab bar */
+
+.progress{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:45;width:min(520px,calc(100vw - 24px));background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow)}
+.progress .row{margin:0 0 8px}.progress .bar{height:8px;margin:0}.progress .bar i{transition:width .3s linear}
+.progress span{font-size:12px;color:var(--muted)}
+@media (max-width:760px){.progress{bottom:calc(72px + var(--safe-b))}}
+
+/* opening animation (fresh page load only) */
+.nosplash #splash{display:none}
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 45%,#1a1f33 0%,#0a0b0f 60%);display:flex;align-items:center;justify-content:center;overflow:hidden;animation:spOut .3s ease-in .95s forwards}
+#splash .sp-inner{display:flex;flex-direction:column;align-items:center;gap:18px;position:relative}
+#splash .sp-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#7a6bff55,transparent 65%);animation:spGlow .9s ease-out .12s both}
+#splash .sp-mark{width:112px;height:112px;filter:drop-shadow(0 18px 40px #5b8cff66);animation:spMark .5s cubic-bezier(.2,1.4,.4,1) both}
+#splash .sp-word{font-size:40px;font-weight:800;letter-spacing:.5px;color:#fff;display:flex}
+#splash .sp-word b{display:flex}
+#splash .sp-word b span:nth-child(1){color:#5f8bff}#splash .sp-word b span:nth-child(2){color:#6e84ff}#splash .sp-word b span:nth-child(3){color:#807cff}#splash .sp-word b span:nth-child(4){color:#9373ff}#splash .sp-word b span:nth-child(5){color:#a46bff}
+#splash .sp-word span{display:inline-block;opacity:0;transform:translateY(14px);animation:spLetter .28s ease-out forwards}
+#splash .sp-word span:nth-child(1){animation-delay:.28s}#splash .sp-word span:nth-child(2){animation-delay:.31s}
+#splash .sp-word span:nth-child(3){animation-delay:.34s}#splash .sp-word span:nth-child(4){animation-delay:.37s}
+#splash .sp-word b span:nth-child(1){animation-delay:.42s}#splash .sp-word b span:nth-child(2){animation-delay:.45s}
+#splash .sp-word b span:nth-child(3){animation-delay:.48s}#splash .sp-word b span:nth-child(4){animation-delay:.51s}#splash .sp-word b span:nth-child(5){animation-delay:.54s}
+#splash .sp-tag{color:var(--muted);font-size:14px;letter-spacing:2px;text-transform:uppercase;opacity:0;animation:spFade .3s ease-out .55s forwards}
+#splash .sp-spark{position:absolute;left:50%;top:calc(50% - 70px);width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #a46bff;opacity:0;animation:spSpark .5s ease-out .25s forwards}
+#splash .s1{--x:-150px;--y:-90px}#splash .s2{--x:160px;--y:-70px;animation-delay:.28s}#splash .s3{--x:-120px;--y:60px;animation-delay:.3s}
+#splash .s4{--x:140px;--y:80px;animation-delay:.26s}#splash .s5{--x:10px;--y:-140px;animation-delay:.29s}#splash .s6{--x:-30px;--y:120px;animation-delay:.31s}
+@keyframes spMark{0%{opacity:0;transform:scale(.3) rotate(-25deg)}60%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes spLetter{to{opacity:1;transform:translateY(0)}}
+@keyframes spFade{to{opacity:1}}
+@keyframes spGlow{0%{opacity:0;transform:scale(.4)}40%{opacity:1}100%{opacity:.6;transform:scale(1.2)}}
+@keyframes spSpark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+@media (max-width:760px){#splash .sp-mark{width:88px;height:88px}#splash .sp-word{font-size:32px}#splash .sp-glow{width:300px;height:300px}}
+@media (prefers-reduced-motion:reduce){#splash,#splash *{animation-duration:.01s!important;animation-delay:0s!important}#splash{animation:spOut .25s ease-in .35s forwards!important}#splash .sp-word span,#splash .sp-tag{opacity:1;transform:none}}
+button.small{padding:4px 10px;font-size:12px}
+/* lists (templates, fonts): name never squeezed; on phones it gets its own line, buttons share the row below */
+.list li .grow{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+@media (max-width:760px){
+  .list li{flex-wrap:wrap;row-gap:10px;padding:12px 4px}
+  .list li .grow{flex:1 0 100%;white-space:normal;overflow:visible;font-weight:600}
+  .list li > button{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;justify-content:center}
+}
+/* template manager: name + … menu */
+.list.tpl li{padding:6px 4px 6px 4px;flex-wrap:nowrap}
+.list.tpl .name{background:transparent;border:0;justify-content:flex-start;text-align:left;padding:12px 10px;font-weight:600;flex:1 1 auto;min-width:0;overflow-wrap:anywhere;white-space:normal}
+.list.tpl .name:hover{background:#ffffff0d}
+.list.tpl .more{flex:0 0 auto;width:44px;height:44px;padding:0;justify-content:center;font-size:20px;letter-spacing:1px;border-color:transparent;background:transparent}
+.list.tpl .more:hover{background:#ffffff14}
+.list.tpl .more .ic svg{width:20px;height:20px}
+.ctxmenu button.danger{color:#ff9b9b}
+@media (max-width:760px){.list.tpl li{flex-wrap:nowrap;row-gap:0;padding:4px 0}.list.tpl .name{flex:1 1 auto}}
+/* iPhone Safari zooms into any field with text under 16px and stays zoomed, so the page pans sideways.
+   16px fields on touch screens stop that; clipping stops any stray overflow from adding a sideways scroll. */
+@media (max-width:760px), (pointer:coarse){
+  input:not([type=checkbox]):not([type=range]):not([type=color]):not([type=radio]),select,textarea{font-size:16px}
+}
+html,body{overflow-x:clip}
+@supports not (overflow-x:clip){html,body{overflow-x:hidden}}
+/* match-TV-folders dialog */
+.psdlist{display:flex;flex-direction:column;gap:12px;max-height:calc(60vh / var(--z));overflow:auto;padding-right:4px}
+.psdshow{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+/* adjust panel: element lifted off the card while dragging */
+.stage .dragsnap{position:absolute;pointer-events:none;z-index:3;will-change:transform}
+.stage .handle{will-change:transform}
+/* show page top: panels may shrink below their contents (iPhone Safari otherwise widens them off-screen) */
+.steps > *{min-width:0}
+.steps .row{flex-wrap:wrap}
+.steps .row select{flex:1 1 160px;min-width:0;max-width:100%}
+@media (max-width:760px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps .row > button{flex:1 1 auto}
+  .seasons button{padding:6px 10px;min-width:52px}
+}
+.tvmatch .row select{flex:1 1 180px;min-width:0}
+.handle.pic{border-style:dotted}
+.steps > .panel{margin-top:0}  /* side by side: the stacked-panel gap would push the second one down */
+/* tick boxes: one size everywhere, never squashed by a long label; a form's tick boxes sit together on their own row */
+.check input[type=checkbox]{flex:none;width:18px;height:18px;margin:0}
+.form .checks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.form .checks .check{font-size:14px;color:var(--text);gap:8px}
+/* show settings: three even groups (library, streaming pages, cards), then the actions */
+.showset{padding:16px;margin-bottom:12px}
+.setgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;align-items:stretch}
+.setgroup{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.setgroup .sec{margin:0}
+.sec.setsub{margin:18px 0 10px;color:var(--text);font-size:12px}  /* a group of boxes within a Settings tab (Connections: Media management, Artwork and fonts) */
+.setsave{margin-top:16px;align-items:center;gap:12px}
+.gbrow{gap:8px;margin:0;align-items:center}.gbbox{width:6em}
+.stack{display:flex;flex-direction:column;gap:14px}
+.setgroup .form{grid-template-columns:minmax(0,1fr);gap:12px}
+.setgroup input:not([type=checkbox]),.setgroup select{width:100%;height:42px;box-sizing:border-box}
+.setgroup .checks{display:flex;flex-direction:column;gap:14px}
+.setgroup .check{align-items:flex-start;gap:10px;color:var(--text);font-size:14px;cursor:pointer}
+.setgroup .check input{margin-top:1px}
+.ticktext{display:flex;flex-direction:column;gap:2px;line-height:1.25}
+/* Show settings → Streaming pages: each link added (service, address, remove), then the box to paste one */
+.streams{display:flex;flex-direction:column;gap:8px}
+.streamrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;min-width:0}
+.streamname{flex:0 1 auto;min-width:0;max-width:60%;overflow-wrap:anywhere;font-size:14px;font-weight:600}
+.streamname .plugtag{max-width:100%;white-space:normal;overflow-wrap:anywhere;border-radius:14px}  /* a long plugin name wraps instead of pushing the remove button off the row */
+.streamurl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.streamrow button{flex:none}
+/* Show settings: on/off switch rows, in a bordered list */
+.swlist{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.swrow{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;margin:0;color:var(--text);font-size:14px;cursor:pointer}
+.swrow+.swrow,.swrow+.swnote,.swnote+.swrow{border-top:1px solid var(--line)}
+.swnote{padding:12px 14px;margin:0}  /* a plain line inside a switch list, padded like a row */
+.swrow .ticktext{flex:1;min-width:0}
+
+.ticktext small{font-size:12px}
+.setfoot{display:flex;align-items:center;gap:10px;margin-top:14px}
+/* continuing / ended (from Sonarr): a dot plus the word, so it never relies on colour alone */
+.pill.st::before,.poster .meta .st::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#9aa3b2;vertical-align:1px}
+.pill.st.continuing::before,.poster .meta .st.continuing::before{background:var(--ok)}
+.pill.st.upcoming::before,.poster .meta .st.upcoming::before{background:var(--accent)}
+.poster .meta .st{white-space:nowrap}
+/* the card whose image is being downloaded (or saved) right now */
+.ep.busy{border-color:var(--accent);animation:epPulse 1.1s ease-in-out infinite}
+.ep.busy .img{animation:epFade 1.1s ease-in-out infinite}
+@keyframes epPulse{0%,100%{box-shadow:0 0 0 0 #5b8cff00}50%{box-shadow:0 0 0 4px #5b8cff73}}
+@keyframes epFade{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.ep.busy,.ep.busy .img{animation:none}.ep.busy{box-shadow:0 0 0 3px #5b8cff73}}
+
+/* Ready for cards (Shows page) */
+.ready{margin:0 0 18px}
+.ready .sec{margin-top:0}
+.ready-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.ready-row{display:flex;gap:12px;align-items:center;min-width:0;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);transition:border-color .15s,background .15s}
+.ready-row:hover{border-color:var(--line2);background:var(--card2)}
+.ready-row img,.ready-noposter{width:40px;height:60px;flex:none;object-fit:cover;border-radius:8px;background:var(--bg2)}
+.ready-body{min-width:0;flex:1}
+.ready-show{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ready-eps{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.ready-ep{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--muted)}
+.ready-ep .rt{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}  /* a title is never cut: the pill drops below it when they don't fit */
+.ready-ep .stp{flex:none;margin-left:auto;color:color-mix(in srgb,var(--c) 75%,#fff)}  /* lighter text keeps 4.5:1 on a hovered row */
+.ready-ep .stp{font-style:normal}
+.ready-ep.ready-sum{display:block}
+.ready-ep b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.ready-ep.tba{font-style:italic}
+.ready-ep.waiting{opacity:.75}
+.ready-ep.waiting b{color:var(--muted)}
+.ready-row.later{background:transparent}
+
+/* ---- Refresh (Nov 2026): calmer surfaces, one display face, line icons, one gradient button per screen ---- */
+h1,.hero h1{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
+.ic{display:inline-flex;flex:none}
+.ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button,.btn{box-shadow:var(--lift);border-color:var(--line2);background:var(--card2)}
+button:hover,.btn:hover{background:#252935;border-color:#ffffff33}
+.primary{box-shadow:0 6px 20px -6px #5b8cff99,inset 0 1px 0 #ffffff33}
+.ghost{background:transparent;box-shadow:none;border-color:var(--line)}
+.ghost:hover{background:#ffffff0d}
+.menubtn{font-weight:600;padding-right:10px}
+.menubtn .ic:last-child svg{width:14px;height:14px;opacity:.8}
+.panel,.ep,.ready-row,.setgroup{box-shadow:var(--lift)}
+.sec{color:var(--heading);letter-spacing:.12em}
+
+/* Shows grid: the poster is the tile */
+.poster{background:transparent;border:0;overflow:visible}
+.poster img,.poster .noposter{border-radius:var(--r);box-shadow:0 10px 26px -10px #000e,0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s,filter .2s}
+.poster:hover{transform:none;box-shadow:none}
+.poster:hover img,.poster:hover .noposter{transform:translateY(-4px);box-shadow:0 22px 40px -14px #000,0 0 0 1px var(--line2);filter:brightness(1.06)}
+.poster .meta{padding:10px 2px 0}
+.poster .bar{height:3px;margin-top:8px}
+.badge{top:10px;left:10px}
+.badge.done{box-shadow:0 2px 8px #0008}
+
+/* show page header: the show's artwork, clearly visible */
+.hero{border-radius:14px;min-height:240px;display:flex;align-items:flex-end;margin-bottom:18px;background:var(--bg2)}
+.hero .bg{filter:saturate(1.05) brightness(.62);transform:none;background-position:center 30%}
+.hero .bg::after{background:linear-gradient(90deg,#0a0b0f 0%,#0a0b0fd9 32%,#0a0b0f40 70%,#0a0b0f00 100%),linear-gradient(0deg,#0a0b0fcc 0%,#0a0b0f00 55%)}
+.hero .in{padding:28px;gap:24px;width:100%}
+.hero img.p{width:136px;border-radius:14px;box-shadow:0 20px 40px -12px #000,0 0 0 1px #ffffff1f}
+.hero h1{font-size:40px;line-height:1.05;margin:4px 0 10px}
+.back{display:inline-flex;align-items:center;gap:6px;color:#ffffffb3;font-size:13px;font-weight:500}
+.back:hover{color:#fff}
+.back .ic svg{width:15px;height:15px}
+.pill{background:#ffffff14;border-color:#ffffff1f;backdrop-filter:blur(8px)}
+.pill.net{background:#ffffff1f;border:1px solid #ffffff2e;font-weight:600}
+.pill.link{display:inline-flex;align-items:center;gap:4px}
+.pill.link .ic svg{width:12px;height:12px}
+.hero .tmdbnote{color:#ffffffa6;margin-top:8px;max-width:640px}
+
+/* seasons: quiet chips, the open one outlined in the accent */
+.seasons button{background:var(--bg2);border-color:var(--line);box-shadow:none;min-width:60px;padding:7px 14px}
+.seasons button:hover{border-color:var(--line2)}
+.seasons button.on{background:#5b8cff1f;border-color:var(--accent);color:#fff}
+.seasons button.on small{color:#b9c9ff}
+/* each season's poster above its name and count (the button keeps its look without one) */
+.seasons button:has(.sposter){width:84px;min-width:0;padding:5px 5px 7px}
+.seasons .sposter{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;margin-bottom:5px;background:var(--card)}
+.seasons button.on .sposter{outline:2px solid var(--accent);outline-offset:-1px}
+@media (max-width:760px){ .seasons button:has(.sposter){width:68px;padding:4px 4px 6px} }
+
+/* the step buttons */
+.actions{gap:8px;margin:4px 0 16px}
+
+/* episode cards */
+.eps{gap:16px}
+.ep{border-color:var(--line);transition:transform .2s,box-shadow .2s,border-color .2s}
+.ep:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:var(--lift),0 18px 36px -16px #000}
+.ep .m{padding:10px 12px 12px}
+.ep .code{letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.ep .stp{position:absolute;top:8px;right:8px}
+
+@media (max-width:760px){
+  .hero{min-height:0;border-radius:14px}
+  .hero .in{padding:16px;gap:14px;align-items:center}
+  .hero img.p{width:84px}
+  .hero h1{font-size:24px}
+  .steps{gap:10px}
+  .steps .panel{padding:12px 14px}
+  .steps .sec{margin-top:0}
+  .seasons{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+  .seasons::-webkit-scrollbar{display:none}
+  .seasons button{flex:none}
+  .steps .seasons{display:flex;margin:0 -14px}  /* one scrolling row on a phone, not the grid, edge to edge of its box */
+  .steps .seasons button:has(.sposter){width:68px}
+  .actions>.menubtn{flex:1 1 0;justify-content:center}
+  .poster .meta{padding-top:8px}
+}
+@media (prefers-reduced-motion:reduce){.poster img,.poster .noposter,.ep{transition:none}.poster:hover img,.ep:hover{transform:none}}
+.chip{background:var(--bg2);border-color:var(--line);box-shadow:none}
+.chip.on{background:#5b8cff1f;border-color:var(--accent);color:#fff}
+.ready-sum{white-space:normal}
+.ready-more{display:inline-flex;margin-left:4px;padding:1px 8px;font-size:11px;border-radius:99px;background:transparent;box-shadow:none;border-color:var(--line2);color:var(--text);vertical-align:1px}
+.list.tpl .name,.list.tpl .more{box-shadow:none}
+.row.move .nudge{min-width:36px;justify-content:center;font-size:18px;line-height:1;padding:4px 10px}
+/* card editor: Text / Framing / Change image sections */
+.edgroup{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr)}  /* a box of controls, like .adjbox in the template editor */
+.edgroup>.check,.edgroup>.row,.edgroup>.muted{margin:0}
+.epnum{width:140px}.rowbreak{display:none}
+/* phone: Title and Episode each get their own line, the full width of the box */
+@media (max-width:640px){.row.titleep{flex-wrap:wrap}.row.titleep .rowbreak{display:block;flex-basis:100%;height:0}.row.titleep>input{flex:1 1 0;min-width:0}.row.titleep .epnum{width:auto}.row.titleep>label{min-width:64px}}
+.edgroup .row>input[type=range]{flex:1 1 auto;min-width:0}
+/* pressed buttons: a small press-in and a brighter edge while held */
+button:active:not(:disabled),.btn:active{transform:scale(.96);background:#2c3140;border-color:#ffffff45;transition:transform .06s,background .06s}
+.primary:active:not(:disabled){filter:brightness(.92);background:var(--accent)}
+.ghost:active:not(:disabled){background:#ffffff14}
+/* the Move arrows also flash briefly on each press, so quick taps are seen */
+.nudge.pressed{background:#5b8cff33!important;border-color:var(--accent)!important;color:#fff}
+@media (prefers-reduced-motion:reduce){button:active:not(:disabled),.btn:active{transform:none}}
+/* Mediux upload list: shows, each with its seasons and a Mark uploaded button */
+.mxlist{display:flex;flex-direction:column;gap:0;margin:10px 0 14px}  /* rows are spaced by their own padding, so the text sits evenly between the lines */
+.mxname{font-weight:600;margin-bottom:4px;overflow-wrap:anywhere}
+.mxrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 0}
+.mxrow+.mxrow{border-top:1px solid var(--line)}
+/* a show in the Automation list: the whole row opens the show, with an arrow to say so */
+.mxrow.mxgo{padding:0}
+.mxrow.mxgo a{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0}
+.mxrow.mxgo a::after{content:"›";flex:none;color:var(--muted);font-size:22px;line-height:1}
+.mxrow.mxgo a:hover,.mxrow.mxgo a:focus-visible{color:var(--accent)}
+.autoshow{margin-top:12px;align-items:center;gap:8px}
+.panel .row>input[readonly]{flex:1 1 auto;min-width:0;font-size:13px}
+@media (max-width:640px){.panel .row>input[readonly]{font-size:16px}}
+/* automatic cards: status on Ready for cards lines and lists */
+.mxrow.auto-review .muted{color:var(--accent)}
+.mxrow.auto-needs .muted{color:var(--warn)}
+.autonote{margin-top:10px;padding:8px 12px;border-radius:14px;background:#5b8cff1f;color:var(--text);font-size:13px;display:flex;align-items:center;gap:8px}
+.autonote>span{flex:1 1 auto;min-width:0}
+.autonote .ic{flex:none}
+.autonote.warn{background:#3b2d12;color:var(--warn)}
+.autolog{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.autolog a,.mxrow a{color:inherit}
+/* Recent activity in Settings: about 3 rows tall (app.js sets the exact height), the rest by scrolling */
+.autoscroll{position:relative;max-height:9em;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:y proximity}
+.autoscroll>div{scroll-snap-align:start}
+/* Settings: folder status */
+.mxrow .ok{color:var(--ok)}
+.mxrow .bad{color:var(--bad)}
+.locstate .ok{color:var(--ok)}
+.locstate .bad{color:var(--bad)}
+.mxrow.folderrow{flex-wrap:nowrap;align-items:baseline;padding:13px 0}
+.folderrow .grow{display:flex;flex-direction:column;gap:2px}
+.folderrow .folderpath{overflow-wrap:anywhere}
+.folderrow>.ok,.folderrow>.bad{flex:none;white-space:nowrap}
+.setgroup .row>input[readonly]{height:42px}
+/* Settings -> Mediux: waiting files as one list (a show, then its posters and seasons) */
+.mxshows,.mxsub{list-style:none;margin:0;padding:0}
+.mxshows{margin:6px 0 14px}
+.mxitem{padding:8px 0;border-top:1px solid var(--line)}
+.mxitem:last-child{border-bottom:1px solid var(--line)}
+.mxtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mxtop .mxname{margin:0;min-width:0}
+.mxsub{display:grid;gap:2px;margin-top:2px}
+.mxsub li{min-width:0;overflow-wrap:anywhere}
+.mxlabel{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
+@media (max-width:640px){.mxtop .btn.iconbtn{min-width:44px;min-height:44px}}
+.btn.iconbtn{min-width:40px;min-height:36px;justify-content:center;padding:6px 10px}
+/* Design → Fonts: fonts still missing after Find missing fonts (shown even when the list is folded) */
+.missingfonts{margin-top:14px;border:1px solid #6b5320;border-radius:14px;padding:12px 14px;background:#3b2d1240}
+.missingfonts .sec{margin:0 0 6px;color:var(--warn)}
+.missingfonts .mxrow span{overflow-wrap:anywhere}
+/* Design → Fonts: each font on one line with a small red bin on the right (the confirm still asks first) */
+.list.fontlist li{flex-wrap:wrap}
+.list.fontlist li .grow{flex:1 1 140px;min-width:0}
+.list.fontlist li.tplgroup{display:block;padding:0}.list.fontlist li.tplgroup .sec{margin:14px 4px 4px}.list.fontlist li.tplgroup:first-child .sec{margin-top:4px}
+button.iconbtn{min-width:40px;min-height:40px;justify-content:center;padding:6px}
+.trashbtn{color:var(--bad);flex:none}
+.trashbtn:hover{border-color:var(--bad)}
+.trashbtn .ic svg{width:20px;height:20px}
+.list.fontlist li > button.iconbtn{flex:none;min-width:40px;padding:6px}
+.list.fontlist li > button.trashbtn{flex:none;min-width:40px;padding:6px}
+/* each font: its name, the file in the terminal font on its own line, then the templates using it, one per line */
+.fontfile{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.fontuses{margin-top:4px;display:flex;flex-direction:column;gap:1px}
+.list.fontlist li .grow .fontuses>div{font-weight:400}
+/* Settings: a sidebar of sections (headings Connect / Make / Care / About), one section open beside it.
+   On phones #/settings is the list of sections and each section opens on its own with a back link */
+.setpage{display:grid;grid-template-columns:290px minmax(0,1fr);gap:8px 28px;align-items:start}
+.seth1{grid-column:1/-1}
+.setnav{position:sticky;top:76px;display:flex;flex-direction:column}
+.setnav-h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--heading);margin:18px 10px 6px}
+.setnav-h:first-child{margin-top:0}
+.setnav-list{display:flex;flex-direction:column;gap:2px}
+.setnav a{display:flex;align-items:center;gap:12px;min-width:0;padding:8px 10px;border-radius:14px;color:var(--text);border:1px solid transparent;transition:background .15s,border-color .15s}
+.setnav a:hover{background:#ffffff0d}
+.setnav a.on{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.setnav-ic{flex:none;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+.setnav a.on .setnav-ic{background:var(--accent-fill);border-color:transparent;color:#fff}
+.setnav-ic .ic svg{width:17px;height:17px}
+.setnav-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.setnav-name{font-size:14px;font-weight:600}
+.setnav-note{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setnav-note.alert{color:var(--c,var(--warn))}
+.setnav-cnt{flex:none;min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.setnav-cnt{background:var(--c,var(--accent))}.setnav-cnt.alert{color:#241600}
+.setnav-go{display:none;flex:none;color:var(--muted)}
+.setmain{min-width:0;display:flex;flex-direction:column;gap:14px}
+.setback{display:none}  /* phone only: larger screens have the Settings sidebar */
+/* the back link of a show, the poster editor (and, on a phone, a Settings section): one strip pinned under the top bar
+   while the page scrolls, full width so the page slides under it; the in-page links it stands for are hidden */
+.pageback{display:flex;align-items:center;gap:8px;position:sticky;top:var(--topbar-h,55px);z-index:15;
+  min-height:48px;margin:-20px -20px 16px;padding:0 20px;font-size:17px;font-weight:600;color:var(--text);
+  background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--line);min-width:0}
+.pageback:hover{color:#fff}
+.pageback .ic svg{width:22px;height:22px;flex:none}
+.pageback span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero .back,.phead>.back{display:none}
+.seth2{margin:2px 0 0;font-size:20px;letter-spacing:0}
+/* inside a section the section's name is the heading, so each box's own first heading is not repeated */
+.setmain>.panel{margin:0;padding:16px}
+.setmain>.panel>.sec:first-child,.setmain>.stack>.panel:first-child>.sec:first-child,.setmain>.stack>.panel:first-child>.pagehead:first-child>.sec{display:none}
+.setmain>.panel>.sec:first-child+*{margin-top:0}
+.setmain>.panel>.sec{margin-bottom:10px}
+.setmain>.panel>p{margin:12px 0}
+.setmain>.panel>.form+.check{margin-top:14px}
+.setmain>.panel>:last-child{margin-bottom:0}
+.setbuild{margin:18px 10px 0}
+@media (max-width:760px){
+  .setpage{display:block}
+  .setpage.home .setmain,.setpage:not(.home) .setnav,.setpage:not(.home) .seth1{display:none}
+  .setnav{position:static}
+  .setnav-h{margin:22px 4px 8px}
+  .setbuild{margin:16px 4px 0;text-align:center}
+  .setnav-list{gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--lift)}
+  .setnav a,.setnav a.on{border-radius:0;border:0;padding:11px 14px;min-height:60px;background:none}
+  .setnav a+a{border-top:1px solid var(--line)}
+  .setnav a:active{background:#ffffff0d}
+  .setnav a.on .setnav-ic{background:var(--bg2);border-color:var(--line);color:var(--muted)}
+  .setnav-go{display:flex}
+  /* on a phone: the same strip with the phone's narrower page margins; Settings sections get it too */
+  .setback{display:flex;align-items:center;gap:8px;position:sticky;top:var(--topbar-h,47px);z-index:15;align-self:stretch;
+    min-height:48px;margin:-8px -12px 0;padding:0 12px;font-size:17px;font-weight:600;color:var(--text);
+    background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--line);min-width:0}
+  .setback .ic svg{width:22px;height:22px;flex:none}
+  .pageback{margin:-12px -12px 12px;padding:0 12px}
+  .seth2{font-size:22px}
+}
+/* a page a plugin adds sits under Plugins, indented with a connector */
+.setnav a.sub{margin-left:22px;position:relative;padding-left:12px}
+.setnav a.sub::before{content:"";position:absolute;left:-12px;top:-2px;bottom:50%;width:12px;border-left:2px solid var(--line);border-bottom:2px solid var(--line);border-bottom-left-radius:8px}
+.setnav a.sub .setnav-ic{width:26px;height:26px}
+.setnav a.sub .setnav-name{font-size:13.5px}
+@media (max-width:760px){.setnav a.sub,.setnav a.sub.on{margin-left:0;padding-left:34px}.setnav a.sub::before{left:30px;top:0;bottom:50%}}
+@media (prefers-reduced-motion:reduce){.setnav a{transition:none}}
+/* card editor: a header that stays at the top while the editor scrolls (previous / next, the episode, Save, close) */
+.modal.editing .sheet>.x{display:none}
+/* the template editor (adjust() in app.js): the preview stays in view while the settings scroll; pinned to the top
+   of the sheet (whose padding is 18px), on a wide screen on the left beside the settings */
+.adjview{position:sticky;top:-18px;z-index:3;margin:0 -18px;padding:0 18px 10px;background:var(--card);box-shadow:0 10px 14px -12px #000}
+.adjview .stage{margin:0}
+.adjview .adjgrid{justify-content:center;margin:10px 0 0}
+.adjside{min-width:0;padding-top:6px}
+@media (min-width:1200px){
+  .modal.adjusting .sheet{width:min(1600px,96vw);max-width:min(1600px,96vw);height:calc(92vh / var(--z));display:flex;flex-direction:column;overflow:hidden}  /* a fixed size: switching Outline, Shadow or Glow on or off changes only what scrolls inside */
+  .modal.adjusting #modalBody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .modal.adjusting .gridhead{flex:none}
+  .modal.adjusting .adjlayout{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}
+  .modal.adjusting .adjside{align-self:stretch;min-height:0;overflow:auto;padding-right:6px}
+  .modal.adjusting .savebar{position:static;flex:none;margin:12px -18px -18px}
+  .adjlayout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+  .adjview{top:0;margin:0;padding:0;box-shadow:none}
+  .adjside{padding-top:0}
+}
+.ed-head{position:sticky;top:-18px;z-index:5;display:flex;align-items:center;gap:8px;margin:-18px -18px 14px;padding:12px 18px;
+  background:var(--card);border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
+.ed-head h2{margin:0;flex:1 1 auto;min-width:0;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-saves{display:flex;gap:6px;align-items:center;flex:none}
+.gridhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.gridhead h2{margin:0}
+.gridmenu{flex:none}
+.ed-steps{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-2px 0 6px}
+.ed-steps button:disabled{opacity:.35;cursor:default}
+.ed-foot{margin:14px 0 0}
+.ed-saves .warntext{font-size:13px;white-space:nowrap}
+/* the card editor's Text | Image tabs: only below 1100px, where the controls stack under the preview; wider, every group shows and the tab bar is hidden */
+.pilltabs.edtabs{--cols:2;margin:10px 0 0}
+@media (max-width:1099px){.edpane:not(.on){display:none}}
+@media (min-width:1100px){.pilltabs.edtabs{display:none}}
+/* the card editor on a computer or an iPad in landscape (from 1100px wide, a little lower than the template editor's 1200px): preview and its arrows on the left, the controls
+   scrolling on the right, so the page itself never scrolls. Sizes from the window are divided by --z (see pageZoom()) */
+.edview,.edside{min-width:0}
+@media (min-width:1100px){
+  .modal.editing .sheet{width:min(1600px,calc(96vw / var(--z)));max-width:min(1600px,calc(96vw / var(--z)));height:calc(92vh / var(--z));
+    display:flex;flex-direction:column;overflow:hidden}
+  .modal.editing #modalBody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .modal.editing .ed-head{position:static;flex:none}
+  .edlayout{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:20px;align-items:start}
+  .edview{align-self:start}
+  /* the preview never taller than the window leaves room for (header, arrows) */
+  .edview .stage{max-width:calc((calc(100vh / var(--z)) - 260px) * 16 / 9)}
+  .edview .ed-steps{max-width:calc((calc(100vh / var(--z)) - 260px) * 16 / 9)}
+  .edside{align-self:stretch;min-height:0;overflow:auto;padding-right:6px}
+}
+/* the card editor on a wide screen (1280px and up): the picture takes two thirds and fills the free space, centred up and down with its arrows;
+   it grows to the column's width but never taller than the sheet (92vh) leaves room for, so the page never scrolls */
+@media (min-width:1280px){
+  .edlayout{grid-template-columns:minmax(0,1fr) minmax(400px,24%)}  /* the controls are short: the picture takes the rest, so it fills the sheet's height */
+  .edview{align-self:start}
+  .edview .stage,.edview .ed-steps{max-width:calc((calc(92vh / var(--z)) - 215px) * 16 / 9)}
+  .edview .stage,.edview .ed-steps{margin-left:auto;margin-right:auto}
+}
+@media (min-width:1800px){.modal.editing .sheet{width:min(2200px,calc(96vw / var(--z)));max-width:min(2200px,calc(96vw / var(--z)))}}
+@media (max-width:760px){
+  .ed-head{flex-wrap:wrap;row-gap:10px;padding:10px 14px}
+  .ed-saves{flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+  .ed-head h2{order:-2;flex:1 1 calc(100% - 60px);font-size:16px}
+  .ed-head .ed-x{order:-1}
+  .ed-saves{margin-left:auto}
+}
+/* toasts: tap to close, with a ✕; on phones they show at the top, clear of the tab bar and the bars above it */
+.toast{display:flex;align-items:flex-start;gap:8px;padding:10px 8px 10px 16px;cursor:pointer}
+.toast-msg{flex:1 1 auto;min-width:0;padding-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.toast .toast-x{color:var(--muted);border-color:transparent}
+.toast .toast-x:hover{color:var(--text)}
+/* a success: green, with a tick */
+.toast.success{background:#173a2b;background:color-mix(in srgb,var(--ok) 20%,var(--card2));border:1.5px solid var(--ok);font-size:14px;font-weight:600;padding:12px 8px 12px 14px}
+.toast.success>.ic{flex:none;margin-top:5px;color:var(--ok)}
+.toast.success>.ic svg{width:22px;height:22px}
+.toast.success .toast-msg{color:#fff;padding-top:5px}
+/* an error: red, with a warning sign, a little larger, and it stays until it is closed */
+.toast.error{background:#3a1d22;background:color-mix(in srgb,var(--bad) 22%,var(--card2));border:1.5px solid var(--bad);font-size:14px;font-weight:600;padding:12px 8px 12px 14px;align-items:flex-start}
+.toast.error>.ic{flex:none;margin-top:5px;color:var(--bad)}
+.toast.error>.ic svg{width:22px;height:22px}
+.toast.error .toast-msg{color:#fff;padding-top:5px}
+.toast.error .toast-x{color:var(--text)}
+/* show page on phones: a compact header (small poster, smaller title, the pills wrapping onto further lines)
+   so the season and episodes come into view sooner */
+@media (max-width:760px){
+  .hero{margin-bottom:12px}
+  .hero .in{padding:12px;gap:12px;align-items:center}
+  .hero img.p{width:56px;border-radius:8px}
+  .hero .back{font-size:12px}
+  .hero h1{font-size:20px;margin:2px 0 6px}
+  .hero .pills{margin:0}
+  .hero .pill{white-space:nowrap}
+}
+/* Shows page filters: bigger to tap; on phones a 2 × 2 grid of equal buttons */
+.toolbar .chips .chip{font-size:14px;padding:8px 16px;min-height:38px;justify-content:center}
+@media (max-width:760px){
+  .toolbar{row-gap:10px}
+  .toolbar .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .toolbar .chips .chip{min-height:42px}
+  .toolbar .sbox{flex:1 1 100%;max-width:none}  /* the search field spans the full width, like the buttons */
+}
+/* progress bar: the heading and Stop on one line, the "2 of 8 · show episode" counter on its own line below */
+.progress .row{flex-wrap:wrap;row-gap:2px}
+.progress .row>strong{flex:1 1 0;min-width:0}
+.progress .row>span{order:3;flex:1 0 100%;overflow-wrap:anywhere}
+
+/* posters: the poster on the left (as tall as the window allows), the tabs on the right; one column on phones */
+.ptabs{flex:0 0 auto}
+/* the Posters and Design tabs: links drawn as one segmented control (rounded track, the open segment raised), equal columns, a small count under the name */
+.toolbar .chips.ptabs{display:grid;grid-template-columns:repeat(var(--tabs,3),minmax(0,1fr));gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);width:min(100%,420px)}
+.toolbar .chips.ptabs .chip{flex-direction:column;gap:0;min-width:0;min-height:30px;padding:5px 6px;line-height:1.2;text-align:center;border:1px solid transparent;background:none;color:var(--muted);font-weight:500}
+@media (hover:hover){.toolbar .chips.ptabs .chip:hover{color:var(--text)}}
+.toolbar .chips.ptabs .chip.on{background:var(--card2);border-color:var(--line);color:var(--text);box-shadow:0 1px 3px #0006}
+.ptabs .chip>span:first-child{max-width:100%;overflow-wrap:anywhere}
+/* the show page's tabs (Cards, Settings): real buttons in the same segmented look as .ptabs */
+/* a pill-shaped row of tabs: --cols is how many (the show page and the card editor) */
+.pilltabs{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);width:min(100%,560px);margin:0 0 14px}
+.pilltabs.showtabs{--cols:2}
+.pilltabs.showtabs .xtab{display:none}  /* Template / Posters: wide desktop only */
+.pilltabs button.tab{justify-content:center;min-width:0;min-height:42px;padding:5px 6px;line-height:1.2;text-align:center;border:1px solid transparent;border-radius:999px;background:none;box-shadow:none;color:var(--muted);font-weight:500;font-size:14px}
+@media (hover:hover){.pilltabs button.tab:hover{color:var(--text);background:none;border-color:transparent}.pilltabs button.tab[aria-selected=true]:hover{background:var(--card2);border-color:var(--line)}}
+.pilltabs button.tab[aria-selected=true]{background:var(--card2);border-color:var(--line);color:var(--text);box-shadow:0 1px 3px #0006}
+.pilltabs button.tab:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:760px){.pilltabs{width:100%}.pilltabs button.tab{font-size:13px;padding:5px 3px}}
+/* the show header's progress line: cards made (green) and missing (amber) */
+.showprog{display:flex;align-items:center;gap:10px;margin-top:8px;max-width:420px}
+.showprog .bar2{flex:1 1 0;min-width:0;display:flex;height:5px;border-radius:99px;overflow:hidden;background:var(--bg2)}
+.showprog .bar2 i{display:block;height:100%;background:var(--c,var(--muted))}
+.showprog span{flex:none;white-space:nowrap;color:#ffffffc7;font-variant-numeric:tabular-nums}
+.ptabs .tabcount{font-size:11px;font-weight:600;color:var(--muted)}
+.ptabs .tabcount:empty{display:none}
+.ptabs .tabcount.warntext{color:var(--warn)}
+/* the dot on Design in the nav bars while fonts are missing */
+.nav a[data-nav],.bottomnav a[data-nav]{position:relative}
+.navdot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--c,var(--warn))}
+.nav .navdot{top:5px;right:5px}
+.bottomnav .navdot{top:2px;left:calc(50% + 8px)}
+a.chip{border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center}
+.psearch{display:flex;gap:8px;flex:1;min-width:0;max-width:520px}
+.psearch .sbox{flex:1;min-width:0}
+.phead{margin-bottom:12px}
+.phead h1{margin:4px 0 8px;overflow-wrap:anywhere}
+/* the poster editor's picker: one tile per poster (Show, each season, Specials): the poster picture with its name below, in one scrolling row */
+.pseasons{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;margin:6px 0 4px;padding:3px 3px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.pseason{flex:none;display:flex;flex-direction:column;gap:5px;width:72px;color:var(--text);text-decoration:none;font-size:13px;font-weight:600;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
+.pseason .psposter{position:relative;display:block;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.pseason .psimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pseason .pslabel{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pseason .pslabel .sn-l{display:none}
+@media (min-width:1101px) and (hover:hover){.pseason .pslabel .sn-s{display:none}.pseason .pslabel .sn-l{display:inline}}
+@media (hover:hover){.pseason:hover .psposter{border-color:var(--accent)}}
+.pseason:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.pseason.on .psposter{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.pseason.on .pslabel{color:#fff}
+.pseason:not(.on) .pslabel{color:var(--muted)}
+/* poster editor on a wide screen: the poster's column is just as wide as the poster (as tall as the window allows), and
+   the settings panel takes the rest, so there's no empty space beside the poster */
+.peditor{grid-template-columns:minmax(0,calc((calc(100vh / var(--z)) - 310px) * 2 / 3)) minmax(400px,1fr)}
+.pleft{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.pleft>*{width:100%}
+.pstage{aspect-ratio:2/3;cursor:grab;margin-bottom:0;background:var(--bg2)}
+.pstage:active{cursor:grabbing}
+.pstage img{width:100%;height:100%;object-fit:contain}
+/* poster editor: the Poster set button (accent when complete) and its tick boxes */
+.setwrap{min-width:0}.setchips .chip{white-space:nowrap}
+@media (max-width:760px){.setwrap{flex:1 1 100%}.toolbar .chips.setchips{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar .chips.setchips .chip{padding:8px 4px;font-size:13px}}  /* All / Not complete / Complete: one row on phones */
+.pstage img.dragsnap{width:auto;height:auto;object-fit:fill}  /* a dragged title: its own size, set by the editor */
+.pstage.empty{aspect-ratio:2/3}  /* .stage.empty is 16:9 for cards; a poster stays tall before a picture is chosen */
+.pstage.empty::after{content:"Choose a picture under Art"}
+.pstage .handle{border-color:#ffffff66}
+.pstage .handle.sel{border-color:var(--accent)}
+.stage .handle.big,.stage .handle.inset{pointer-events:none}  /* a selected full-card picture: an outline only; taps reach the others */
+.stage .handle.inset.sel{z-index:3}
+.stage .handle.txt.sel{z-index:2}  /* the selected text's grips stay reachable when another text sits right beside it */
+.stage .handle.inset .grip{pointer-events:auto}  /* only its grips take presses: they resize it, and anywhere else on the card moves it */
+/* a handle across the whole card (a big picture, a drawn gradient) is cut to the card, and the stage clips what sticks out: its grips (and name) are drawn just inside */
+.stage .handle.inset .grip.nw{left:12px;top:12px}.stage .handle.inset .grip.ne{right:12px;top:12px}
+.stage .handle.inset .grip.sw{left:12px;bottom:12px}.stage .handle.inset .grip.se{right:12px;bottom:12px}
+.stage .handle.inset .grip.n{top:12px}.stage .handle.inset .grip.s{bottom:12px}
+.stage .handle.inset .grip.e{right:12px}.stage .handle.inset .grip.w{left:12px}
+.stage .handle.inset span{top:6px;left:40px}
+/* a thin band: the bottom grips move along so they never sit on the top ones (the edge grips are already gone, see below) */
+@container (max-height:71px){.stage .handle.inset .grip.nw,.stage .handle.inset .grip.ne{top:4px}.stage .handle.inset .grip.sw,.stage .handle.inset .grip.se{bottom:4px}
+  .stage .handle.inset .grip.sw{left:48px}.stage .handle.inset .grip.se{right:48px}}
+/* template editor on a touch screen: a swipe on the card scrolls the page; holding still for a moment starts a drag.
+   Held long enough (.held, until the finger lifts): the card dims and the selected element glows softly and is tinted,
+   with its usual thin outline and at its true size (so placement stays exact); a brief brighter glow marks the moment */
+.stage.holddrag,.stage.holddrag .handle{touch-action:pan-x pan-y}
+.stage.holddrag>img:not(.dragsnap){transition:filter .15s}
+.stage.held>img:not(.dragsnap){filter:brightness(.55) saturate(.8)}
+.stage.held .handle:not(.sel):not(.grab){opacity:.3}
+.stage.held .handle.sel,.stage.held .handle.grab{z-index:4;background:#5b8cff33;box-shadow:0 0 24px 6px #5b8cffaa;animation:heldglow .4s ease-out}
+.stage.held .dragsnap{filter:drop-shadow(0 10px 14px #000c)}
+/* poster editor, panning the art: the art isn't dimmed (it's what moves); the poster's edge glows instead */
+.stage.held.pan>img:not(.dragsnap){filter:none}
+.stage.held.pan{box-shadow:0 0 0 2px var(--accent),0 0 24px 6px #5b8cffaa;animation:heldglow .4s ease-out}
+@keyframes heldglow{0%{box-shadow:0 0 0 0 #5b8cff00}40%{box-shadow:0 0 40px 14px #5b8cffdd}100%{box-shadow:0 0 24px 6px #5b8cffaa}}
+@media (prefers-reduced-motion:reduce){.stage.holddrag>img:not(.dragsnap){transition:none}.stage.held .handle.sel,.stage.held .handle.grab,.stage.held.pan{animation:none}}
+.pactions{justify-content:center;margin:12px 0 4px;gap:8px}
+.pactions>button{padding-left:12px;padding-right:12px}
+.pstatus{text-align:center}
+.pleft>p{text-align:center}
+/* the exact-value box beside a slider (numBox), with its unit */
+.pcands{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.pcands .cand{padding:0;display:block;text-align:left;font:inherit;color:inherit}
+.pcands .cand img{aspect-ratio:2/3;object-fit:cover}
+.pcands.logos{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.pcands.logos .cand img{aspect-ratio:auto;height:64px;object-fit:contain;padding:6px;
+  background:repeating-conic-gradient(#ffffff10 0 25%,transparent 0 50%) 0 0/14px 14px}
+@media (max-width:1100px){.peditor{grid-template-columns:minmax(0,1fr)}.pleft{align-items:center}.pleft>*{max-width:min(100%,calc((100vh - 200px) * 2 / 3),560px)}}
+@media (max-width:760px){
+  .ptabs{flex:1 1 100%}
+  .toolbar .chips.ptabs{width:100%}
+  .toolbar .chips.ptabs .chip{min-height:34px;font-size:13px;padding:5px 3px}
+  .psearch{flex:1 1 100%;max-width:none}
+  .pleft>*{max-width:min(100%,calc(66vh * 2 / 3))}
+  .pactions>button{flex:1 1 0;min-width:0;justify-content:center;padding-left:8px;padding-right:8px;white-space:nowrap}
+  .pactions>.primary{flex-basis:100%}
+}
+/* an example in an empty box: clearly dimmer than a value typed or saved */
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.6}
+/* a button that can't be used now looks it (one busy with its spinner stays bright) */
+button:disabled:not(:has(.spin)){opacity:.45;cursor:not-allowed;box-shadow:none}
+/* Mediux uploads (not on yet): shown for a look, every control disabled */
+.pill.soon{font-size:11px;font-weight:600;padding:2px 8px;vertical-align:middle;color:var(--muted);text-transform:none;letter-spacing:0}
+input:disabled,select:disabled{opacity:.5;cursor:not-allowed}
+
+.texlabel{flex-basis:100%;margin-top:4px}  /* template editor → Look: the texture size slider's name */
+/* CardForge's colour picker (colourIn): a swatch, and its panel */
+.cswatch{width:44px;height:32px;min-height:0;padding:0;border-radius:8px;border:1px solid var(--line2);box-shadow:inset 0 0 0 2px #0006;cursor:pointer}
+.cpick{position:fixed;z-index:200;width:240px;max-width:calc(100vw - 16px);background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:10px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.cpsq{position:relative;height:150px;border-radius:8px;cursor:crosshair;touch-action:none}
+.cpsq:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cpdot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0009;pointer-events:none}
+.cphue{width:100%;appearance:none;-webkit-appearance:none;height:14px;border-radius:8px;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);padding:0}
+.cphue::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #0008}
+.cphue::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #0008}
+.cpdrop{flex:none;width:32px;height:32px;min-height:0;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.picking .stage,.picking .stage *{cursor:crosshair!important}
+.cpick .cphue{flex:1;min-width:0}
+.cpnow{flex:none;width:32px;height:32px;border-radius:8px;border:1px solid var(--line2)}
+.cphex{flex:1;min-width:0;font-family:ui-monospace,monospace;text-transform:uppercase}
+@media (max-width:760px){.cphex{font-size:16px}}
+/* template editor → Look: the text colour with its Lighter / darker bar; the texture's tint */
+.textcol{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* sliders: a DialKit-style bar (after DialKit by Josh Puckett, MIT; dial() in app.js). The name sits on the left and
+   the value on the right inside the bar; the fill shows the value (from the middle for a slider either side of 0) */
+.dk-src{display:none}
+.dk{position:relative;height:36px;min-width:0;flex:1 1 160px}
+.dk-track{position:absolute;inset:0 auto 0 0;width:100%;cursor:pointer;user-select:none;-webkit-user-select:none;overflow:hidden;
+  background:#ffffff0d;border-radius:8px;touch-action:pan-y;outline:none}
+.dk-track:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.dk-marks{position:absolute;inset:0;pointer-events:none}
+.dk-marks i{position:absolute;top:50%;width:1px;height:8px;border-radius:8px;transform:translate(-50%,-50%);background:#fff0;transition:background .2s}
+.dk-track.on .dk-marks i{background:#ffffff26}
+.dk-fill{position:absolute;top:0;bottom:0;left:0;background:#ffffff1c;transition:background .15s;pointer-events:none}
+.dk-track.on .dk-fill{background:#ffffff26}
+.dk-handle{position:absolute;top:50%;width:3px;height:20px;border-radius:8px;background:#fffffff2;pointer-events:none;opacity:0;transition:opacity .15s,transform .2s}
+.dk-label,.dk-value{position:absolute;top:50%;font-size:13px;font-weight:500;color:#ffffffb3;transition:color .15s;white-space:nowrap}
+.dk-label{left:10px;transform:translateY(calc(-50% - .5px));pointer-events:none;max-width:calc(100% - 90px);overflow:hidden;text-overflow:ellipsis}
+.dk-value{right:12px;transform:translateY(calc(-50% + .5px));font-variant-numeric:tabular-nums;border-bottom:1px solid transparent;padding-bottom:1px}
+.dk-value.edit{border-bottom-color:#ffffffb3;cursor:text}
+.dk-track.on .dk-value,.dk-track:focus-visible .dk-value{color:#fff}
+.dk-input{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:6ch;padding:0 0 1px;font-size:13px;font-weight:500;text-align:right;
+  font-variant-numeric:tabular-nums;color:#fff;background:transparent;border:0;border-bottom:1px solid #ffffffb3;border-radius:0}
+.dk-input[hidden],.dk-value[hidden]{display:none}
+@media (pointer:coarse){.dk{height:40px}.dk-input{font-size:16px}}  /* 16px: smaller makes iPhone Safari zoom in */
+.row.move .dk{flex:1 1 120px}
+/* a small box for a number (the grid size) */
+.fld>.dk:only-child{grid-column:1/-1}  /* a slider carries its own name */
+/* Settings → Folders (foldersPanel, chooseFolder in app.js) */
+.locbox{display:flex;flex-direction:column;gap:6px}.locbox .row,.locbox p{margin:0}
+.locrow{gap:8px;align-items:center}
+.setgroup.locbottom .locrow{margin-top:auto;padding-top:8px}
+.textlink{color:var(--accent)}
+.locinput{flex:1 1 120px;min-width:0}
+.folderlist{display:flex;flex-direction:column;gap:6px;margin:10px 0 14px;max-height:min(50vh,420px);overflow:auto}
+.folderpick{justify-content:flex-start;width:100%;text-align:left;overflow-wrap:anywhere}
+.foldercrumb{overflow-wrap:anywhere}
+button[hidden]{display:none!important}  /* the buttons' own display would otherwise show them */
+.setgroup .form[hidden]{display:none}  /* the media server picker shows one server's boxes at a time */
+.setgroup .dlgchoice input{width:auto;height:auto}  /* the media server rows keep their radio buttons small */
+/* CardForge's own confirm / prompt (dialog() in app.js): the same card as the other sheets, larger on a computer */
+.dialog{position:fixed;inset:0;z-index:110;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;animation:dlgFade .15s ease-out}
+.dlgbox{display:flex;flex-direction:column;max-height:calc(100dvh - 32px);background:var(--card);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow),var(--lift);padding:22px;width:min(460px,100%);animation:dlgPop .22s cubic-bezier(.2,1.1,.4,1)}
+.dlgmsg{margin:0 0 18px;font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.dlgfield{width:100%;margin:-6px 0 18px;font-size:16px}  /* 16px: smaller makes iPhone Safari zoom in */
+.dlglabel{display:block;margin:0 0 14px}.dlglabel .dlgfield{margin:4px 0 0}
+.dlgbody{min-height:0;overflow:auto;overscroll-behavior:contain}  /* a long message or list scrolls; the buttons below stay in view */
+.dlgbtns{display:flex;gap:10px;justify-content:flex-end;flex:none}
+.dlgbtns button{min-width:96px;justify-content:center}
+.dialog.jump{align-items:flex-start;padding-top:min(14vh,120px)}
+.jump .dlgbox{width:min(520px,100%);padding:14px;max-height:calc(100dvh - min(14vh,120px) - 16px)}
+.jump .dlgfield{margin:0 0 10px}
+.jumplist{overflow:auto;min-height:0;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px}
+.jumprow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 8px;border-radius:14px;cursor:pointer}
+.jumprow.on{background:var(--card2);outline:1px solid var(--accent)}
+.jumprow img,.jumprow .noimg{width:34px;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:var(--bg)}
+.jumprow .jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.jumprow .small{white-space:nowrap}
+/* Title font picker (selected cards): a list that scrolls inside the dialog */
+.dialog.tfpick{align-items:flex-start;padding-top:min(10vh,100px)}
+.tfpick .dlgbox{width:min(520px,100%);padding:14px;max-height:calc(100dvh - min(10vh,100px) - 16px)}
+.tfhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.tfhead h3{margin:0;font-size:17px;min-width:0}
+.tfpick .dlgfield{margin:0 0 10px}
+.tflist{overflow:auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
+.tfrow{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;width:100%;min-height:52px;padding:8px 12px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--text);text-align:left;font:inherit;box-shadow:none;cursor:pointer}
+.tfrow:hover,.tfrow:focus-visible{background:var(--card2)}
+.tfrow.on{background:color-mix(in srgb,var(--accent) 13%,transparent);box-shadow:inset 0 0 0 1px var(--accent);border-radius:10px}
+.tfrow .fn{flex:none;font-size:16px;line-height:1.4;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tfrow .fs{flex:none;font-size:13px;line-height:1.4;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tfnone{padding:12px}
+.jumpnone{margin:8px}
+.dlgbtns3{flex-wrap:wrap}
+@media (max-width:520px){.dlgbtns3{flex-direction:column-reverse}.dlgbtns3 button{width:100%}}  /* three buttons: stacked, the main one on top */
+.dlgbox .primary.danger{background:#c9445f;color:#fff;box-shadow:0 6px 20px -6px #ef5f5f99,inset 0 1px 0 #ffffff33}
+@media (min-width:1200px){  /* a computer: a little roomier than a phone, not a billboard */
+  .dlgbox{width:min(480px,100%);padding:26px;border-radius:14px}
+  .dlgmsg{font-size:16px;margin-bottom:22px}
+  .dlgfield{font-size:16px;padding:10px 12px;margin-bottom:22px}
+  .dlgbtns{gap:12px}.dlgbtns button{font-size:15px;padding:10px 22px;min-width:110px;border-radius:14px}
+}
+@media (min-width:2400px){  /* a 4K screen drawn at 100%: the same size as above, so it matches the page's own text */
+  .dlgbox{width:min(480px,100%);padding:26px}
+  .dlgmsg{font-size:16px;margin-bottom:22px}
+  .dlgfield{font-size:16px;margin-bottom:22px}
+  .dlgbtns button{font-size:15px;padding:10px 22px;min-width:110px}
+}
+@keyframes dlgFade{from{opacity:0}}
+@keyframes dlgPop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.dialog,.dlgbox{animation:none}}
+
+/* Settings → File names */
+.namepv{gap:10px}.namepvrow{display:flex;flex-direction:column;gap:2px;min-width:0}.namepvrow .folderpath{word-break:break-all}
+.setgroup select{width:100%}
+.fontpick{max-height:calc(50vh / var(--z));overflow:auto;display:flex;flex-direction:column;gap:6px}
+.fontpick button{width:100%;justify-content:flex-start;text-align:left}
+#modalBody .stack input[aria-label="Search installed fonts"]{width:100%;font-size:16px;box-sizing:border-box}
+.dlgchoices{display:flex;flex-direction:column;gap:8px;margin:0 0 20px}
+.dlgchoice{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:15px}
+.dlgchoice:has(input:checked){border-color:var(--accent)}
+.dlgchoice input{margin-top:3px;flex:none}.dlgchoice small{display:block;font-size:13px}
+.list.tpl li.tplgroup{display:block;padding:0}.list.tpl li.tplgroup .sec{margin:14px 4px 4px}.list.tpl li.tplgroup:first-child .sec{margin-top:4px}
+.list.tpl .name .muted{font-weight:400}
+/* the "i" help button and its card (infoBtn in app.js): a 36px tap area around a small circle, a native popover placed by script */
+.infowrap{display:inline-flex}
+button.infobtn{flex:none;width:36px;height:36px;min-height:0;margin:-8px -6px;align-self:center;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button.infobtn:hover,button.infobtn[aria-expanded=true]{background:transparent;border-color:transparent;color:var(--text)}
+button.infobtn .i{fill:none;display:block;width:22px;height:22px;flex:none;pointer-events:none}
+button.infobtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.infopop{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:max-content;max-width:min(280px,calc(100vw / var(--z) - 32px));max-height:calc(100vh / var(--z) - 16px);overflow:auto;padding:10px 12px;background:var(--card2);color:var(--text);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--shadow);font-size:13px;line-height:1.45;text-transform:none;letter-spacing:normal;font-weight:400}
+.infopop.fb{display:none;z-index:80}.infopop.fb.open{display:block}
+.infopop:popover-open{animation:infoIn .14s ease-out}
+.infopop.fb.open{animation:infoIn .14s ease-out}
+@keyframes infoIn{from{opacity:0;transform:translateY(-4px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.infopop:popover-open,.infopop.fb.open{animation:none}}
+
+/* the poster template editor's pictures */
+.phandle{position:absolute;border:1.5px dashed #ffffff66;border-radius:2px;cursor:move;touch-action:pan-x pan-y;z-index:2}
+.phandle.sel{border:2px solid var(--accent);z-index:3}
+.phandle.big:not(.sel){pointer-events:none;border-color:transparent}
+.stage.held .phandle.sel,.stage.held .phandle.grab{background:#5b8cff33;box-shadow:0 0 24px 6px #5b8cffaa}
+/* resize grips of a selected picture (template editors): 4 corners and 4 edges, drawn small with a 44 px touch area around them
+   (a finger would otherwise miss a 14 px square); they start a resize at once, never a scroll */
+.grip{position:absolute;width:14px;height:14px;background:var(--accent);border:2px solid #fff;border-radius:3px;touch-action:none;z-index:2}
+.grip::before{content:"";position:absolute;inset:-15px}
+.grip.nw{left:-8px;top:-8px;cursor:nwse-resize}.grip.ne{right:-8px;top:-8px;cursor:nesw-resize}
+.grip.sw{left:-8px;bottom:-8px;cursor:nesw-resize}.grip.se{right:-8px;bottom:-8px;cursor:nwse-resize}
+.grip.n,.grip.s{left:calc(50% - 8px);cursor:ns-resize}.grip.n{top:-8px}.grip.s{bottom:-8px}
+.grip.e,.grip.w{top:calc(50% - 8px);cursor:ew-resize}.grip.e{right:-8px}.grip.w{left:-8px}
+.grip.n,.grip.s,.grip.e,.grip.w{border-radius:8px}
+@media (pointer:coarse){.grip{width:18px;height:18px}.grip.nw{left:-10px;top:-10px}.grip.ne{right:-10px;top:-10px}.grip.sw{left:-10px;bottom:-10px}.grip.se{right:-10px;bottom:-10px}
+  .grip.n,.grip.s{left:calc(50% - 10px)}.grip.n{top:-10px}.grip.s{bottom:-10px}.grip.e,.grip.w{top:calc(50% - 10px)}.grip.e{right:-10px}.grip.w{left:-10px}}
+/* the turn grip: a round handle on a stalk above a selected picture (it turns with the picture) */
+.grip.rot{left:calc(50% - 8px);top:-44px;border-radius:50%;cursor:grab;z-index:1}
+.grip.rot::after{content:"";position:absolute;left:calc(50% - 1px);top:100%;width:2px;height:24px;background:var(--accent)}
+.grip.rot:active{cursor:grabbing}
+.grip.rot.below{top:auto;bottom:-44px}.grip.rot.below::after{top:auto;bottom:100%}
+@media (pointer:coarse){.grip.rot{left:calc(50% - 10px);top:-52px}.grip.rot::after{height:30px}.grip.rot.below{top:auto;bottom:-52px}}
+/* Small pictures: on a thin or tiny selection the grips and their touch areas would sit on top of each other and cover the
+   picture, so it couldn't be moved. Below 72 px (88 px on a touch screen) on either side the corner grips move outside the
+   corners, their touch areas shrink, the edge grips and the turn grip's halo go (the corners resize and keep the shape anyway),
+   and a 36 px patch in the middle (under the grips) is always the picture to grab. */
+.handle.pic.sel,.handle.txt.sel,.phandle.sel{container-type:size}
+@container (max-width:71px) or (max-height:71px){
+  .grip.n,.grip.s,.grip.e,.grip.w{display:none}
+  .grip::before{inset:-6px}
+  .grip.nw{left:-18px;top:-18px}.grip.ne{right:-18px;top:-18px}.grip.sw{left:-18px;bottom:-18px}.grip.se{right:-18px;bottom:-18px}
+  .grip.rot::before{inset:-8px}
+}
+@media (pointer:coarse){@container (max-width:87px) or (max-height:87px){
+  .grip.n,.grip.s,.grip.e,.grip.w{display:none}
+  .grip::before{inset:-9px}
+  .grip.nw{left:-24px;top:-24px}.grip.ne{right:-24px;top:-24px}.grip.sw{left:-24px;bottom:-24px}.grip.se{right:-24px;bottom:-24px}
+  .grip.rot::before{inset:-9px}
+}}
+@container (max-width:87px) or (max-height:87px){
+  .handle.pic.sel::before,.handle.txt.sel::before,.phandle.sel::before{content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%)}
+}
+.stage .turnread{position:absolute;z-index:6;pointer-events:none;transform:translate(-50%,-50%);background:#000c;color:#fff;font-size:13px;padding:2px 8px;border-radius:14px;font-variant-numeric:tabular-nums}
+/* alignment guides while a picture is dragged or resized */
+/* the distances from the dragged element to what is next to it */
+.stage .gaps{position:absolute;inset:0;pointer-events:none;z-index:5}
+.stage .gaps .gline{position:absolute;background:var(--guide)}
+.stage .gaps .gline.hz{height:1px;transform:translateY(-.5px)}.stage .gaps .gline.vt{width:1px;transform:translateX(-.5px)}
+.stage .gaps .gnum{position:absolute;transform:translate(-50%,-50%);background:var(--guide);color:#000;font-size:11px;line-height:16px;padding:0 5px;border-radius:8px;font-variant-numeric:tabular-nums}
+.stage .guide{position:absolute;pointer-events:none;z-index:5;background:var(--guide)}
+.stage .guide.v{top:0;bottom:0;width:1px;transform:translateX(-.5px)}.stage .guide.h{left:0;right:0;height:1px;transform:translateY(-.5px)}
+.pstage .handle{z-index:4}
+.pstage img.picsnap{position:absolute;width:auto;height:auto;object-fit:fill}
+.laylist{display:flex;flex-direction:column;gap:6px}
+.layrow{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:14px;cursor:pointer;min-width:0}
+.layrow.sel{border-color:var(--accent)}.layrow.off .laythumb{opacity:.45}.layrow.off .layname{color:var(--muted)}
+.laythumb{width:44px;height:44px;flex:none;object-fit:contain;border-radius:8px;background:repeating-conic-gradient(#2a2d36 0 25%,#1d2028 0 50%) 0 0/12px 12px}
+.layname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.boxfields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.boxfields .fld{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.boxfields input{font-size:16px;height:40px;box-sizing:border-box;width:100%}
+/* the editors' stage: a press and hold moves things, so iOS must not select its text or offer Copy / Look Up (Safari needs the prefixed names) */
+.stage,.stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.stage img{-webkit-user-drag:none}
+.stage .handle span{pointer-events:none}
+
+/* the poster template editor's JSON tab */
+.jsonbox{width:100%;box-sizing:border-box;min-height:calc(46vh / var(--z));max-height:calc(70vh / var(--z));font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;tab-size:2;resize:vertical;border-radius:14px;padding:12px}
+@media (max-width:760px){.jsonbox{font-size:16px}}
+.jsonerr{white-space:pre-line}
+
+/* Refine cut-out: the brush editor over the page */
+.refine{position:fixed;inset:0;z-index:95;background:var(--bg);display:flex;flex-direction:column;gap:10px;padding:14px 16px;box-sizing:border-box}
+.refhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.refhead h2{margin:0 auto 0 0;font-size:18px}
+.refhint{margin:0}
+.refbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.refrange{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.refrange input{width:120px}
+.refscroll{flex:1 1 auto;min-height:0;display:flex;overflow:auto;border-radius:14px;border:1px solid var(--line);touch-action:pan-x pan-y}
+.refscroll.back0{background:repeating-conic-gradient(#2a2d36 0 25%,#1d2028 0 50%) 0 0/16px 16px}
+.refscroll.back1{background:#00be78}.refscroll.back2{background:#fff}.refscroll.back3{background:#000}
+.refcv{display:block;flex:none;margin:auto;touch-action:none;cursor:none}
+.refring::before,.refring::after{content:'';position:absolute;background:#fff;box-shadow:0 0 0 1px #000a}
+.refring::before{left:50%;top:-9px;bottom:-9px;width:1.5px;margin-left:-.75px}
+.refring::after{top:50%;left:-9px;right:-9px;height:1.5px;margin-top:-.75px}
+.refring{position:fixed;pointer-events:none;border:1.5px solid #fff;box-shadow:0 0 0 1px #000a;border-radius:50%;transform:translate(-50%,-50%);z-index:96}
+.savebar{display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.laygrad{display:flex;align-items:center;gap:8px;padding:2px 8px;color:var(--accent)}
+.laygrad .gline{flex:1;height:0;border-top:2px dashed var(--accent);opacity:.8}
+.laygrad .glabel{font-size:.8em;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.laygrad button:disabled{opacity:.3}
+button.laygrip{flex:none;display:grid;place-items:center;width:30px;height:30px;min-width:0;min-height:0;margin-left:-2px;padding:0;border:0;border-radius:50%;box-shadow:none;background:none;color:var(--muted);cursor:grab;touch-action:none}  /* no button border or lift shadow: the handle is only its dots */
+.laygrip svg{width:14px;height:14px}
+button.laygrip:hover,button.laygrip:active:not(:disabled){background:none;border-color:transparent;transform:none}  /* no highlight circle, pressed or hovered */
+.sorting .laygrip{cursor:grabbing}
+.layrow.dragging,.laygrad.dragging{border-color:var(--accent);box-shadow:0 8px 20px #0008;position:relative;z-index:2}
+.laygrad.dragging{box-shadow:none;background:var(--card);border-radius:14px}
+.laylist .dropbefore{box-shadow:0 -3px 0 var(--accent)}.laylist .dropafter{box-shadow:0 3px 0 var(--accent)}
+/* Adjust's Layers box sits between the layer picker and the settings boxes; a picture with no file is drawn as a swatch of its own gradient */
+.adjlayers{margin:10px 0}
+.layswatch{display:block;width:100%;height:100%;border-radius:inherit}
+
+/* a big desktop screen (4K at 150% is about 2560 CSS pixels wide): the page, the editors and Settings use more of it.
+   Phones, iPads and ordinary laptop widths (under 1800px) are untouched */
+@media (min-width:1800px){
+  main{max-width:2400px}
+  .setmain{max-width:1700px;width:100%;justify-self:start}  /* forms stay readable beside the Settings sidebar instead of stretching; the open section sits right beside the menu (it used to be pushed to the far right, leaving a gap of about 400px on a 4K screen) */
+  .modal.adjusting .sheet{width:min(2200px,96vw);max-width:min(2200px,96vw)}
+}
+/* the episode cards on the show page: six to a row on a big desktop screen (phones, iPads and laptops keep their own columns) */
+@media (min-width:1800px){.eps{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* the Shows and Posters grids on a wide screen (1280px and up): posters are at least 170px wide and never more than 9 to a row, so a big window
+   gets larger posters instead of many small ones. Smaller screens keep their own columns */
+@media (min-width:1280px){.grid{grid-template-columns:repeat(auto-fill,minmax(max(170px,calc((100% - 8 * 16px - 1px) / 9)),1fr))}}
+
+/* the poster editor on a tablet or bigger (700px and up): the poster and the settings sit side by side and both stay in view while the page scrolls.
+   The poster is as tall as the window leaves room for, so with Undo / Redo, Grid options, Save poster and the note under it nothing needs scrolling to reach
+   (460px = the page's top bar, back link, name and season tiles above it, plus those buttons below it); the settings panel sticks below the page's back bar and its sliders and fields stop at 520px */
+@media (min-width:700px) and (min-height:600px){  /* a phone held sideways is too short for it and keeps the single column */
+  .peditor{--pstick:calc(var(--topbar-h,55px) + 56px);grid-template-columns:minmax(0,min(44vw,calc((calc(100vh / var(--z)) - 460px) * 2 / 3))) minmax(0,1fr);align-items:start}
+  .peditor .pleft{position:sticky;top:var(--pstick);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+  .peditor .pleft>*{grid-column:1/-1;max-width:none}
+  .peditor .pleft>.pstage{grid-row:1}
+  .peditor .pleft>.undobar{grid-row:2;grid-column:1;margin:8px 0 0}
+  .peditor .pleft>.gridhead{grid-row:2;grid-column:2;justify-self:end;width:auto;margin:8px 0 0}
+  .peditor .side{position:sticky;top:var(--pstick);max-height:calc(calc(100vh / var(--z)) - var(--pstick) - 12px)}
+  .peditor .tabbody .fld,.peditor .tabbody form.row{max-width:520px}
+}
+@media (min-width:700px) and (min-height:1000px){  /* a tall window: leave room under the poster for Save poster and the note below it (not on a shorter one, where the poster would get too narrow for its Undo / Redo / Grid options row) */
+  .peditor{grid-template-columns:minmax(0,min(44vw,calc((calc(100vh / var(--z)) - 520px) * 2 / 3))) minmax(0,1fr)}
+}
+/* the poster editor's settings wherever it sits beside the poster: the setting boxes of Design (and a poster's Title, Gradient & label) flow into as many 520px columns as the panel has room for, instead of one narrow column with the rest of the panel empty */
+@media (min-width:700px) and (min-height:600px){  /* as many columns as fit: one below about 1050px of panel, two from there, three from about 1580px */
+  .peditor .tabbody:is([data-tab=design],[data-tab=title],[data-tab=polish]){column-width:520px;column-gap:16px}
+  .peditor .tabbody:is([data-tab=design],[data-tab=title],[data-tab=polish])>*{break-inside:avoid}
+  .peditor .tabbody:is([data-tab=design],[data-tab=title],[data-tab=polish])>.sec{break-after:avoid}
+  .peditor .tabbody:is([data-tab=design],[data-tab=title],[data-tab=polish])>.grp:first-child{margin-top:0}
+}
+/* the poster editor on a phone: the poster stays pinned under the back bar (36% of the window's height) while the settings scroll beneath it */
+@media (max-width:699px){
+  .peditor{--pstick:calc(var(--topbar-h,55px) + 56px)}
+  .peditor .pleft{display:contents}
+  .peditor .pleft>*{justify-self:center;width:100%}
+  .peditor .pleft>.pstage{order:1;position:sticky;top:var(--pstick);z-index:12;max-width:min(100%,calc(100svh * .36 * 2 / 3));box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-12px -100vmax 0)}
+  .peditor .pleft>.pstage.held.pan{box-shadow:0 0 0 100vmax var(--bg),0 0 0 2px var(--accent),0 0 24px 6px #5b8cffaa;animation:none}
+  .peditor .pleft>.undobar{order:2}.peditor .pleft>.gridhead{order:3}.peditor .pleft>.savebar{order:4}
+  .peditor .pleft>.warn{order:5}.peditor .pleft>.pactions{order:6}.peditor .side{order:8}
+  .peditor .pleft>.muted{order:9}
+}
+
+/* poster editor: the Upload font / Find font buttons keep their words on one line */
+.fld .row.wrap > button { white-space: nowrap; }
+
+/* Tooltips (tooltips.js): the same dark glass as the top bar, small, never takes the pointer (so it can't block a drag) */
+.tip{position:fixed;left:0;top:0;z-index:300;pointer-events:none;max-width:320px;padding:6px 10px;border-radius:14px;
+  background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--line2);box-shadow:var(--shadow);color:var(--text);font-size:12px;line-height:1.4;font-weight:500;
+  overflow-wrap:anywhere;opacity:0;transform:translateY(3px);transition:opacity .1s,transform .1s;visibility:hidden}
+.tip[data-side=above]{transform:translateY(-3px)}
+.tip.on{opacity:1;transform:none;visibility:visible}
+@media (prefers-reduced-motion:reduce){.tip{transition:none;transform:none}}
+
+/* the Save pop-up's switches, one per place */
+.dlgsw{margin:0 0 16px}
+.swrow.off{cursor:default}.swrow.off .ticktext{opacity:.7}
+.dlghint{margin:-6px 0 14px}
+.dlgbtns button:disabled{opacity:.45;cursor:default}
+.ep .code .novid{font-weight:400;letter-spacing:0;text-transform:none}
+
+/* Settings → Optional tools: one box per downloadable tool */
+.toollist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:stretch}
+.tool{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tool p{margin:0}
+.toolswitch{margin:12px 0 4px}.toolswitch .check{font-size:15px}
+.toolhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toolhead h3{margin:0;font-size:16px}
+.toolfacts{display:flex;flex-direction:column;gap:10px}
+.toollinks{gap:6px;margin-top:auto}
+.toolact{padding-top:4px}
+.toolerr{color:var(--bad)!important}
+.tool a.inline{color:var(--accent);text-decoration:underline}
+.pill.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);border-color:color-mix(in srgb,var(--bad) 33%,transparent)}
+
+/* Remove logo: mark the logo on the episode's image */
+.lgoscroll{background:var(--card);padding:22px;box-sizing:border-box}
+.lgowrap{position:relative;flex:none;margin:auto;line-height:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;box-shadow:var(--shadow)}
+.lgowrap.pan{cursor:grab}
+.lgowrap img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.lgobox{position:absolute;border:2px solid var(--guide);background:#ff4fa326;cursor:move;box-sizing:border-box}
+.lgowrap.pan .lgobox{pointer-events:none}
+.lgobox.active{background:#ff4fa340}
+.lgox{min-width:0;min-height:0;position:absolute;top:calc(100% + 6px);right:0;width:36px;height:36px;padding:0;justify-content:center;border-radius:50%;background:var(--guide);border:0;color:#fff;touch-action:manipulation;line-height:1;z-index:2}
+.lgox.above{top:auto;bottom:calc(100% + 6px)}
+.lgox:hover{background:var(--guide);filter:brightness(1.1)}
+.lgoh{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:1}
+.lgoh::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--guide);border:2px solid #fff;border-radius:3px;box-sizing:border-box}
+.lgoh.tl{left:0;top:0;cursor:nwse-resize}.lgoh.tr{left:100%;top:0;cursor:nesw-resize}.lgoh.bl{left:0;top:100%;cursor:nesw-resize}.lgoh.br{left:100%;top:100%;cursor:nwse-resize}
+@media (pointer:coarse){.lgox{width:44px;height:44px}.lgoh{width:44px;height:44px;margin:-22px 0 0 -22px}.lgoh::after{width:16px;height:16px;margin:-8px 0 0 -8px}.lgo .refbar .chip,.lgo .refbar .ghost,.lgo .refbar .primary{min-height:40px}}
+.lgo{padding-bottom:calc(14px + var(--safe-b))}
+.lgobars{display:flex;flex-direction:column;gap:8px}
+.lgohint{display:grid}.lgohint span{grid-area:1/1}.lgohint span.off{visibility:hidden}
+.lgo .refbar .check{display:inline-flex;align-items:center;gap:8px}
+
+.cswatch.sugg.on{outline:2px solid var(--accent);outline-offset:2px}  /* poster editor → Label: the suggested colour in use */
+
+/* Settings → Backup and restore: the import's changes list */
+.chgrows{display:grid;gap:0;margin:8px 0}
+.chg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2px 10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.chg:first-child{border-top:0}
+.chgname{overflow-wrap:anywhere}
+.chgval{color:var(--muted);overflow-wrap:anywhere}
+.chg.hot{border-left:3px solid var(--warn);padding-left:8px}
+.chgwarn{grid-column:1/-1;color:var(--warn)}
+.chglist{margin:8px 0;padding-left:18px;font-size:13px;overflow-wrap:anywhere}
+@media (max-width:600px){.chg{grid-template-columns:minmax(0,1fr)}}
+.layrow .iconbtn.lockon{color:var(--accent)}
+/* Check font: one row per character the font can't draw */
+.fcfont{margin-top:14px}
+.fcrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.fcch{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#ffffff0a;border:1px solid var(--line);border-radius:14px}
+.fcinfo{min-width:0;overflow-wrap:anywhere}.fcinfo .muted{white-space:pre-line}
+.fctitle{font-weight:600;white-space:pre}
+.fcact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.fcdet summary{cursor:pointer}
+@media (max-width:760px){.fcrow{grid-template-columns:44px minmax(0,1fr)}.fcact{grid-column:1 / -1;justify-content:flex-start}}
+
+/* one status language: ok (green), warn (amber), run (blue), bad (red), off (grey) as a pill (.stp) or a small dot (.sdot);
+   the tone classes are s-ok, s-warn, s-run, s-bad, s-off (plain .ok / .warn / .bad are used for text and boxes elsewhere) */
+.s-ok{--c:var(--ok)}.s-warn{--c:var(--warn)}.s-run{--c:var(--accent)}.s-bad{--c:var(--bad)}.s-off{--c:var(--muted)}
+.stp{display:inline-flex;align-items:center;gap:5px;max-width:100%;font-size:11px;font-weight:600;line-height:1.4;padding:2px 9px;border-radius:99px;white-space:nowrap;
+  color:var(--c,var(--muted));background:color-mix(in srgb,var(--c,var(--muted)) 14%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--muted)) 35%,transparent)}
+.stp::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--c,var(--muted))}
+.stp.glass{background:#0a0b0fb3;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--text);border-color:#ffffff1f}
+.sdot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--c,var(--muted))}
+/* the shared header of a panel: title on the left, then a count and a status, buttons on the right; wraps on a phone */
+.phd{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 8px;min-width:0}
+.phd .sec{margin:0}
+.phd .phd-count{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--line);border:1px solid #ffffff1f;color:var(--text);font-variant-numeric:tabular-nums}
+.phd .phd-count .n{display:block;transform:translateY(.6px)}  /* the font's digits sit a little high in the pill; this centres them */
+.phd .phd-act{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+/* Design: the open list's buttons sit at the right end of the switch's row; on a phone they take their own row, left-aligned */
+.dzacts{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.dzacts:empty{display:none}
+@media (max-width:760px){.dzacts{margin-left:0;flex:1 1 100%}}
+.poster .meta .stp{margin-top:2px}
+.setnav-name .sdot{margin-left:8px;width:7px;height:7px;vertical-align:1px}
+/* the bar that appears in a Settings section once a box has changed (saveBar() in app.js); on a phone it sits above the tab bar */
+.savebar{position:sticky;bottom:calc(12px + var(--prog-h,0px));z-index:25;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-top:16px;padding:10px 12px;
+  background:var(--card2);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--shadow)}
+.savebar[hidden]{display:none}
+.savebar-t{font-size:13px;font-weight:600}
+.savebar-act{display:flex;gap:8px;margin-left:auto}
+@media (max-width:760px){.savebar{bottom:calc(72px + var(--safe-b) + var(--prog-h,0px))}.savebar-act{flex:1 1 100%}.savebar-act button{flex:1}.pleft .savebar-act{flex-direction:column}.pleft .savebar-act button{flex:0 0 auto;width:100%}}
+@media (prefers-reduced-motion:no-preference){.savebar:not([hidden]){animation:sbin .18s ease-out}@keyframes sbin{from{opacity:0;transform:translateY(8px)}}}
+/* the template editor's bottom bar: pinned to the foot of the sheet (no tab bar under it). A sticky bottom is measured inside the sheet's 18px padding, so -18px reaches the edge */
+.modal.adjusting .savebar{bottom:-18px;margin:12px -18px -18px;padding:10px 18px calc(10px + var(--safe-b));border-radius:0 0 14px 14px;border-width:1px 0 0;background:var(--card)}
+@media (max-width:760px){.modal.adjusting .savebar{bottom:-18px;border-radius:0}.modal.adjusting .savebar-act{flex:0 1 auto}.modal.adjusting .savebar-act button{flex:0 0 auto}}
+
+/* Design lists on a wide screen (1280px and up): a row lights up under the pointer so its … menu is tied to its name; more than 6 templates show as a grid of
+   larger pictures (picture on top, name and "Used by" under it, the … menu in the corner). 6 or fewer, and Fonts, stay as rows. Smaller screens are unchanged */
+@media (min-width:1280px){
+  .list.tpl li:not(.tplgroup),.list.fontlist li:not(.tplgroup){border-radius:14px;transition:background .12s}
+  .list.tpl li:not(.tplgroup):hover,.list.fontlist li:not(.tplgroup):hover{background:var(--card2)}
+  /* Fonts: the name, file and templates in a column on the left, the sample picture larger beside them, the buttons on the right */
+  .list.fontlist li:not(.tplgroup){display:grid;grid-template-columns:minmax(200px,300px) minmax(0,640px) 1fr auto auto;column-gap:24px;align-items:center}
+  .list.fontlist li:not(.tplgroup) .grow{display:contents}
+  .list.fontlist li .fonttitle{grid-column:1;grid-row:1}
+  .list.fontlist li .fontfile{grid-column:1;grid-row:2}
+  .list.fontlist li .fontuses{grid-column:1;grid-row:3}
+  .list.fontlist li .tplpic.fonts{grid-column:2;grid-row:1 / span 3;max-width:none;width:100%;margin:0;align-self:center}
+  .list.fontlist li > button.iconbtn{grid-column:4;grid-row:1 / span 3}
+  .list.fontlist li > button.trashbtn{grid-column:5;grid-row:1 / span 3}
+  #view:has(.list.tplgrid) .designbody{max-width:none}  /* the gallery fills the page's width, its right edge level with the buttons above (more pictures across on a wide screen, see below) */
+  .list.tpl.tplgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .list.tpl.tplgrid.posters{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+  .list.tpl.tplgrid li.tplgroup{grid-column:1/-1}
+  .list.tpl.tplgrid li:not(.tplgroup){position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+  .list.tpl.tplgrid li:not(.tplgroup):hover{background:var(--card2);border-color:var(--line2)}
+  .list.tpl.tplgrid .name{flex-direction:column;align-items:stretch;gap:10px;padding:10px 10px 12px;border-radius:0}
+  .list.tpl.tplgrid .name:hover{background:transparent}
+  .list.tpl.tplgrid .tplpic{width:100%;align-self:stretch}
+  .list.tpl.tplgrid .more{position:absolute;top:12px;right:12px;width:28px;height:28px;min-width:0;min-height:0;padding:0;border-radius:50%;background:var(--glass);border-color:var(--line2);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
+  .list.tpl.tplgrid .more:hover{background:var(--card2)}
+  /* A–Z in the gallery: no heading row (a letter with one or two templates left the rest of its row empty); the first template of each letter carries a small letter tag instead */
+  .list.tpl.tplgrid li.tplgroup{display:none}
+  .list.tpl.tplgrid li[data-letter]::before{content:attr(data-letter);position:absolute;top:14px;left:14px;z-index:2;min-width:28px;height:28px;padding:0 8px;box-sizing:border-box;display:grid;place-items:center;border-radius:8px;font-size:13px;font-weight:700;pointer-events:none;background:var(--glass);border:1px solid var(--line2);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
+}
+
+/* Design → Templates: a picture, then the name and a "Used by" line. The box has its shape before the picture comes: nothing jumps */
+.list.tpl .name{gap:12px}
+.tplpic{flex:0 0 auto;position:relative;overflow:hidden;border-radius:8px;background:var(--bg2);border:1px solid var(--line2);box-sizing:border-box;align-self:flex-start}
+.tplpic.cards{width:96px;aspect-ratio:16/9}
+.tplpic.posters{width:44px;aspect-ratio:2/3}
+.tplpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .2s}
+.tplpic img.in{opacity:1}
+.tplpic img.stale{opacity:.45}
+.tplpic.fonts{display:block;width:100%;max-width:320px;aspect-ratio:640/72;margin:6px 0 2px;background:var(--bg2);align-self:auto}
+.tplpic.fonts img{object-fit:contain;object-position:left center}
+.tplpic.fonts.nopic{display:flex;align-items:center;padding:0 10px;font-size:13px;color:var(--muted)}
+.tplpic.fonts.nopic span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tplmeta{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.tplnm{min-width:0;overflow-wrap:anywhere}
+.tplused{font-weight:400;min-height:1.3em;line-height:1.3}
+.tplmeta .warntext{font-weight:400}
+@media (max-width:760px){.tplpic.cards{width:140px}.tplpic.posters{width:80px}}
+@media (min-width:761px) and (max-width:1279px){.tplpic.posters{width:80px}}
+.list.tpl .name{border-radius:14px}  /* the row button is a pill (--btn-r): its highlight was a pill around a tall picture, and on iPad it clipped the picture's corners */
+@media (prefers-reduced-motion:reduce){.tplpic img{transition:none}}
+
+/* wide screens: the seasons box only spans as far as its tiles need; Template and Posters sit next to Save */
+@media (min-width:761px){
+  .steps .seasonpanel{width:fit-content;max-width:100%;justify-self:start}
+  .steps .seasons{display:flex;flex-wrap:wrap;gap:8px}
+  .steps .seasons button{min-width:60px}
+  .steps .seasons button:has(.sposter){width:84px;flex:none}
+  .actions>.grow{display:none}
+}
+
+/* wide screens: the Design page's lists stop at a readable width so a name stays near its menu */
+@media (min-width:761px){
+  .designbody{max-width:1000px}  /* Design's lists stop at a readable width, from the same left edge as the heading on every page */
+}
+
+/* slow-load message (the script is inline in index.html): centred, never takes a tap, only drawn once a load has run long */
+#slowmsg{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px));pointer-events:none;opacity:0;transition:opacity .5s ease}
+#slowmsg.on{opacity:1}
+#slowmsg .sl-in{max-width:min(30ch,100%);text-align:center;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;box-shadow:0 12px 40px #000000b3;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--display,system-ui,sans-serif);color:var(--text,#eef0f4)}
+#slowmsg .sl-k{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted,#8b91a1);margin-bottom:10px}
+#slowmsg .sl-t{display:block;text-shadow:0 1px 12px var(--bg,#0a0b0f),0 0 3px var(--bg,#0a0b0f);font-size:18px;line-height:1.4;font-weight:600;transition:opacity .35s ease}
+#slowmsg .sl-t.out{opacity:0}
+@media (prefers-reduced-motion:reduce){#slowmsg,#slowmsg .sl-t{transition:none}}
+
+/* Settings → Logs */
+.logcats{margin:6px 0 4px}
+.logbar .sbox{flex:1 1 100%;min-width:0}
+.loglist{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.logrow{padding:14px 16px;cursor:pointer;border-radius:14px;background:var(--card2);border:1px solid var(--line);border-left-width:3px}
+.logrow.warn{border-left-color:#e0a93b}.logrow.error{border-left-color:var(--bad)}.logrow.info{border-left-color:var(--line2)}
+.logmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.logicon{display:inline-flex;color:var(--muted)}.logicon .ic{width:16px;height:16px}.logicon svg{width:16px;height:16px}
+.logrow.error .logicon{color:var(--bad)}.logrow.warn .logicon{color:#e0a93b}
+.logshow{color:var(--text);font-weight:600;margin-right:10px}
+.logcat{padding:0 8px;border-radius:99px;border:1px solid var(--line2);color:var(--text)}
+.logline{margin-top:6px;font-size:14px;overflow-wrap:anywhere;min-width:0}
+.logtext{white-space:pre-wrap;min-width:0}
+.logcats .chip .ic{width:15px;height:15px;margin-right:6px;vertical-align:-3px}
+/* wide screens (1280px and up): the second line is cut short with an ellipsis until the entry is opened */
+@media (min-width:1280px){
+  .logrow.more:hover{background:var(--card)}
+  .logrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .logrow:not(.open) .logline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .logrow:not(.open) .logtext{white-space:nowrap}
+}
+
+/* show page layout: see "Show page layout (builder B)" at the end of this file. The long season name ("Season 1") shows on every
+   screen; the short one ("S1") is kept for any smaller place that wants it */
+.sname .sn-s{display:none}
+/* the "↓ N more" pill under the season column: fixed to the window so it stays at the visible bottom edge of the column */
+.seasonmore{display:none}
+@media (min-width:1280px){
+  .seasonmore{position:fixed;z-index:5;transform:translate(-50%,-100%);pointer-events:none;background:var(--accent);color:#fff;font-size:12px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px #0009;white-space:nowrap}
+  .seasonmore.on{display:block}
+}
+
+/* first-run setup */
+body.setup-mode .topbar .nav,body.setup-mode .bottomnav{display:none}
+.wiz-foot{position:sticky;bottom:0;padding:12px 0 calc(12px + var(--safe-b,0px));background:linear-gradient(to bottom,transparent,var(--bg) 35%);align-items:center}
+.wiztest{min-height:1.4em}
+/* a test result in the setup wizard (Test connection, folder checks): a green or red banner, not plain small text */
+.wiztest.ok,.wiztest.bad{padding:10px 14px;border-radius:14px;border:1.5px solid;font-size:14px;font-weight:600;overflow-wrap:anywhere;width:fit-content;max-width:100%;box-sizing:border-box}
+.wiztest.ok{color:#e6fff3;background:#173a2b;background:color-mix(in srgb,var(--ok) 20%,var(--card2));border-color:var(--ok)}
+.wiztest.bad{color:#fff;background:#3a1d22;background:color-mix(in srgb,var(--bad) 22%,var(--card2));border-color:var(--bad)}
+/* a button that fills a box with a suggestion (Sonarr's own folder): an accent outline and a plus, so it reads as a button */
+.suggest{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:9px 14px;border-radius:14px;border:1.5px solid var(--accent);background:rgba(91,140,255,.12);color:var(--text);font-weight:600;text-align:left;overflow-wrap:anywhere}
+.suggest .ic{flex:none;color:var(--accent)}
+.suggest:hover{background:rgba(91,140,255,.22)}
+.setnav a[aria-disabled=true]{pointer-events:none}.setnav a[aria-disabled=true] .setnav-ic{opacity:.45}.setnav a[aria-disabled=true] .setnav-name{color:var(--muted)}  /* locked: dimmed, but the words stay readable */
+.setnav a.wiz-done .setnav-ic{color:var(--ok,#4fd18b)}
+.loginbox{max-width:420px;margin:12vh auto 0}
+/* in setup the Back / Skip / Next row sits at the bottom: a toast stays above it (on a phone too) and never covers a button */
+body:has(.wiz-foot) .toast{bottom:calc(84px + var(--safe-b,0px));top:auto}
+.form.one{grid-template-columns:1fr}
+.namepreview{margin-top:14px}
+
+/* ---- The save preview (saveDialog in app.js): what saving would do, before it does it ---- */
+.svd{position:fixed;inset:0;z-index:110;background:color-mix(in srgb,var(--bg) 85%,transparent);display:flex;align-items:center;justify-content:center;padding:16px;animation:dlgFade .15s ease-out}
+.svbox{display:flex;flex-direction:column;width:min(780px,100%);height:min(820px,calc(100dvh - 32px));min-height:0;background:var(--card);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow),var(--lift);overflow:hidden;animation:dlgPop .22s cubic-bezier(.2,1.1,.4,1)}
+.svhead{flex:none;padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.svhead h2{margin:0;font-size:18px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.svstatus{margin:4px 0 0;color:var(--muted);font-size:13px;min-height:1.45em}
+.svsum{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 16px}
+.svpill{display:block;width:100%;text-align:left;font:inherit;font-weight:400;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px 10px;min-width:0;cursor:pointer}
+.svpill[aria-pressed="true"]{background:#5b8cff1f;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.svpill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.svpill .n{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.svpill .l{color:var(--muted);font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+.svpill.p-ok .n{color:var(--ok)}.svpill.p-warn .n{color:var(--warn)}.svpill.p-bad .n{color:var(--bad)}
+.svdest{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.svchip{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);border-radius:14px;padding:4px 12px;min-height:44px;background:transparent;color:var(--text);font:inherit;font-size:13px;line-height:1.2;cursor:pointer;box-shadow:none}
+.svchip[aria-pressed="true"]{background:var(--accent-fill);border-color:transparent;color:#fff}
+.svchip:disabled{opacity:.45;cursor:default}
+.svchip.sm{min-height:44px;font-size:13px;padding:4px 12px}
+.svtools{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;min-height:52px}
+.svtools .grow{flex:1 1 auto;min-width:0}
+.svnotes{flex:none;border-top:1px solid var(--line);padding:6px 16px;color:var(--muted);font-size:13px;min-height:calc(2 * 1.45em + 12px);max-height:calc(4 * 1.45em + 12px);overflow:auto;overscroll-behavior:contain}
+.svnotes p{margin:0}.svnotes .w{color:var(--warn)}
+.svlist{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
+.svseason{border-bottom:1px solid var(--line)}
+.svseason>summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:0 16px 0 0;cursor:pointer;background:var(--bg2);min-height:52px}
+.svseason>summary::-webkit-details-marker{display:none}
+.svseason>summary:focus-visible,.svchip:focus-visible,.svbtn:focus-visible,.svbox .tickbox:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.svseason .sn{font-weight:600}
+.svseason .sc{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svseason .sc .g{color:var(--ok)}.svseason .sc .w{color:var(--warn)}.svseason .sc .r{color:var(--bad)}
+.svchev{width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s;margin-right:4px}
+.svseason[open]>summary .svchev{transform:rotate(-135deg)}
+.svbox .tickbox{width:22px;height:22px}
+.svbox .tickbox:disabled{cursor:default;opacity:.45}
+.svtick{display:flex;align-items:center;justify-content:center;width:52px;min-height:52px;align-self:stretch}
+.svrow{display:grid;grid-template-columns:52px 72px minmax(0,1fr);gap:0;align-items:center;min-height:52px;padding:6px 16px 6px 0;border-top:1px solid var(--line);cursor:pointer}
+.svrow .svtick{min-height:44px}
+.svrow.off{cursor:default}
+.svbadge{justify-self:start;border-radius:8px;padding:2px 6px;font-size:11px;font-weight:700;letter-spacing:.3px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.svbadge.new{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}.svbadge.replace{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}.svbadge.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.svtxt{min-width:0;padding-left:8px}
+.svtxt .c{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.4px}
+.svtxt .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svtxt .why{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.svtxt .why.warn{color:var(--warn)}.svtxt .why.bad{color:var(--bad)}
+.svmore{padding:10px 16px 12px 52px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+.svmore.err{color:var(--bad)}.svmore button{margin-left:8px;min-height:44px}
+.svfoot{flex:none;display:grid;gap:8px;padding:10px 16px calc(10px + var(--safe-b));border-top:1px solid var(--line);background:var(--bg2)}
+.svwhat{color:var(--muted);font-size:13px;min-width:0;height:calc(2 * 1.45em);overflow:hidden}  /* two lines, always: a longer sentence never moves the buttons */
+.svbtns{display:flex;gap:8px;justify-content:flex-end}
+.svbtn{width:170px;min-height:44px;justify-content:center;font-weight:600}
+@media (max-width:760px){
+  .svd{padding:0;align-items:flex-end}
+  .svbox{width:100%;height:calc(100dvh - 12px);border-radius:14px 14px 0 0}
+  .svsum{gap:6px;padding:8px 12px}.svpill{padding:6px 8px}.svpill .n{font-size:18px}.svpill .l{font-size:11px}
+  .svchip{padding:4px 10px}
+  .svhead,.svdest,.svtools,.svnotes,.svfoot{padding-left:12px;padding-right:12px}
+  .svbtn{width:auto;flex:1 1 0}
+  .svwhat{height:calc(3 * 1.45em)}  /* the longest sentence (every place, many seasons, "Then asks Jellyfin to refresh.") takes three lines on a phone */
+}
+@media (prefers-reduced-motion:reduce){.svd,.svbox{animation:none}.svchev{transition:none}}
+
+/* === Shows page layout (builder A) === */
+:root{--accent-fill:#3b69e6}  /* the blue for filled badges that carry white small text (4.8:1) */
+.handle span{background:var(--accent-fill)}
+/* Ready for cards: a full-width panel, rows in 3 equal columns on a tablet or desktop; one folding row on a phone */
+.ready{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.ready-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ready-fold{display:inline-flex;align-items:center;gap:6px;padding:0;margin:0;background:transparent;border:0;box-shadow:none;color:inherit;font:inherit;min-height:0;cursor:default}
+.ready-fold:hover,.ready-fold:active{background:transparent;border-color:transparent;transform:none}  /* the global button hover/tap fill (which iPhone keeps after a tap) must not show here */
+.ready-fold .sec{margin:0}
+.ready-fold .ic{display:none;margin-left:auto;transition:transform .15s}
+.ready-ep.waiting{opacity:1;color:var(--muted)}
+.ready-more{position:relative;min-height:24px;align-items:center}
+/* touch screens: the button itself is 44px tall (the look is drawn by ::before and takes the same 20px as before) */
+@media (pointer:coarse){.ready-more{min-height:44px;margin:-12px 0 -12px 4px;padding:0 8px;border-color:transparent;background:none;vertical-align:middle;align-items:center}
+  .ready-more::before{content:"";position:absolute;left:0;right:0;top:12px;bottom:12px;border:1px solid var(--line2);border-radius:99px}
+  .ready-more:focus-visible::before{border-color:var(--accent)}}
+/* tablet and desktop: the panel is only as wide as its rows need (a row up to 560px; more shows wrap onto more lines, up to the page width) */
+@media (min-width:700px){
+  .ready{width:fit-content;max-width:100%}
+  .ready-list{display:flex;flex-wrap:wrap}
+  .ready-row{flex:0 1 auto;max-width:560px}
+}
+@media (max-width:699px){
+  .ready{padding:10px 12px}
+  .ready .phd{margin:0}
+  .ready-list{grid-template-columns:minmax(0,1fr);margin-top:10px}
+  .ready.folded .ready-list{display:none}
+  .ready-fold{cursor:pointer;min-height:44px;order:-1;flex:1 1 auto}
+  .ready-fold .ic{display:inline-flex}
+  .ready-fold[aria-expanded=true] .ic{transform:rotate(180deg)}
+}
+@media (prefers-reduced-motion:reduce){.ready-fold .ic{transition:none}}
+/* Show tiles: no dimming; the card state is a pill over the bottom of the picture, the count line stays under the name */
+.poster{display:flex;flex-direction:column}
+.poster>.stp.cstate{order:1;align-self:flex-start;position:relative;margin:-30px 0 10px 8px;background:#0a0b0fe6;color:var(--c)}
+.poster>.meta{order:2;width:100%;box-sizing:border-box}
+.poster>img,.poster>.noposter{order:0}
+.poster .meta .muted{color:var(--muted)}
+
+/* === Show page layout (builder B) ===
+   iPhone (under 700px): "Rows": a compact header, the seasons as one scrolling row of chips, the episodes as dense rows, Download images / Save cards pinned above the tab bar.
+   iPad (700 to 1279px): "Cards first": the same header, chips and pinned bar, the episodes as cards in 2 columns.
+   Desktop (1280px and up): "Two panes": a sticky left panel (poster, title, progress, Download images / Save cards, the seasons, Template / Posters / Show settings) and the episodes at the right. */
+.showwrap{--padx:20px;--pin-h:68px;--tabbar-h:0px;display:flex;flex-direction:column;padding-bottom:calc(var(--pin-h) + 12px + var(--safe-b))}
+@media (max-width:760px){.showwrap{--padx:12px;--tabbar-h:58px;padding-bottom:calc(var(--pin-h) + var(--tabbar-h) + 12px + var(--safe-b))}}
+.showside,.showmain{display:contents}
+.showwrap .hero .back{display:none}  /* the page's own back row (above) already goes back to Shows */
+.showwrap>.hero,.showside>.hero{order:1}
+.showwrap>div:not(.showside):not(.showmain){order:2;min-width:0}  /* the missing-font note, when there is one */
+.showwrap>div:empty{display:none}
+.showmain>.showtabs{order:3;width:100%;margin:0 0 10px}
+.showside>.steps{order:4;margin:0 0 8px;display:block}
+.showmain>#showpanel-cards,.showmain>#showpanel-settings{order:5;min-width:0}
+.showwrap .hero{min-height:0;border-radius:14px;margin:0 0 10px}
+.showwrap .hero .in{padding:12px 14px;gap:12px;align-items:center}
+.showwrap .hero img.p{width:52px;border-radius:8px}
+.showwrap .hero .grow{min-width:0}
+.herotitle{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.herotitle h1{margin:0;font-size:22px;line-height:1.15;min-width:0;overflow-wrap:anywhere}
+.showwrap .hero .pills{margin:4px 0 0}
+.showwrap .hero .showprog{margin-top:6px;max-width:none}
+.seasonhead{display:none}
+/* the seasons: one scrolling row of chips with full names */
+.showside>.steps .seasonpanel{background:none;border:0;box-shadow:none;padding:0;border-radius:0;overflow:visible}
+.showside>.steps .seasonpanel>.sec{display:none}
+.showside>.steps .seasons{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--padx));padding:2px var(--padx)}
+.showside>.steps .seasons::-webkit-scrollbar{display:none}
+.showside>.steps .seasons button,.showside>.steps .seasons button:has(.sposter){flex:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;width:auto;min-width:0;min-height:40px;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.showside>.steps .seasons .sposter,.showside>.steps .seasons .sbar{display:none}
+.showside>.steps .seasons .sname .sn-s{display:none}.showside>.steps .seasons .sname .sn-l{display:inline}
+.showside>.steps .seasons button small{font-size:11px}
+.showside>.steps .seasons button:not(.on) small{color:var(--muted)}
+/* Download images / Save cards: pinned above the tab bar (and at the bottom of the window on an iPad) */
+.showside>.pinbar{position:fixed;left:0;right:0;bottom:calc(var(--tabbar-h) + var(--safe-b));z-index:29;margin:0;padding:10px var(--padx);display:flex;gap:10px;flex-wrap:nowrap;
+  background:#14161cf2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.showside>.pinbar>.menubtn{flex:1 1 0;min-width:0;justify-content:center;min-height:48px}
+.showwrap[data-tab=settings] .pinbar,.showwrap[data-tab=settings] .showside>.steps{display:none}
+body:has(.showwrap:not([data-tab=settings])) .bulkbar,body:has(.showwrap:not([data-tab=settings])) .progress{bottom:calc(68px + var(--tabbar-h,0px) + 12px + var(--safe-b))}
+@media (max-width:760px){body:has(.showwrap){--tabbar-h:58px}}
+/* episode tick boxes: 28px, a visible tick */
+.ep .pick{appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;width:28px;height:28px;margin:0;padding:0;border-radius:35%;border:2px solid #ffffffb3;background:#0a0b0f99;cursor:pointer;opacity:1;top:6px;left:6px;
+  display:inline-block;background-position:center;background-repeat:no-repeat;background-size:18px}
+.ep .pick:checked{background-color:var(--accent);border-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.ep .pick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* iPad: episode cards, 2 across */
+@media (min-width:700px) and (max-width:1279px){.eps{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+/* iPhone: episode rows */
+@media (max-width:699px){
+  .eps{display:flex;flex-direction:column;gap:6px}
+  .eps>.ep{display:grid;grid-template-columns:28px 72px minmax(0,1fr) auto;column-gap:10px;align-items:center;padding:8px 10px;min-height:60px;border-radius:14px}
+  .eps>.ep:hover{transform:none}
+  .eps>.ep .pick{position:static;grid-column:1;grid-row:1}
+  .eps>.ep .img{grid-column:2;grid-row:1;border-radius:8px;overflow:hidden;font-size:9px;line-height:1.15;text-align:center}
+  .eps>.ep .m{grid-column:3;grid-row:1;padding:0;min-width:0}
+  .eps>.ep .stp{position:static;grid-column:4;grid-row:1}
+  .eps>.ep .code{font-size:11px}
+  .eps>.ep .t{font-size:14px}
+  .eps>p{margin:0}
+}
+/* desktop: two panes */
+@media (min-width:1280px){
+  .showwrap{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:20px;align-items:start;padding-bottom:0}
+  .showwrap:not(:has(.fontwarn)){margin-top:-4px}  /* the side column's own top, so it doesn't move when it sticks */
+  .showwrap>div:not(.showside):not(.showmain){grid-column:1/-1;grid-row:1;margin-bottom:12px}
+  .showwrap .fontwarn{margin:0}
+  .showside{display:flex;flex-direction:column;gap:12px;grid-column:1;grid-row:2;position:sticky;top:calc(var(--topbar-h,55px) + 48px + 12px);max-height:calc(100vh - var(--topbar-h,55px) - 48px - 24px);min-width:0}  /* as tall as its content (the hero, buttons and seasons), never past the screen: only a season list longer than that scrolls inside it, and the column never makes the page taller than the tab beside it */  /* locked below the pinned back strip (48px), so the header isn't hidden under it; only the season list inside may scroll */
+  .showmain{display:block;grid-column:2;grid-row:2;min-width:0;padding-top:8px}  /* starts where the tab bar sticks (20px under the back strip), so the bar is never pushed onto the content under it when the page opens */
+  .showside>*{order:0;margin:0;flex:none}
+  .showside>.hero{order:1}.showside>.pinbar{order:2}.showside>.steps{order:3}
+  .showside>.hero{border-radius:14px}
+  .showwrap .hero .in{padding:16px;gap:14px;align-items:flex-start}
+  .showwrap .hero img.p{width:96px;border-radius:14px}
+  .herotitle h1{font-size:26px}
+  .showside>.pinbar{position:static;padding:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;gap:8px}
+  .showside>.pinbar>.menubtn{min-height:44px;flex:1 1 auto;white-space:nowrap;padding-left:10px;padding-right:10px}
+  .showside>.steps{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .showside>.steps .seasonpanel{width:100%;max-width:none;box-sizing:border-box;flex:1 1 auto;min-height:0;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--lift);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg2)}
+  .showside>.steps .seasonpanel>.sec{display:block}
+  .showside>.steps .seasonpanel.more-below{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
+  .showside>.steps .seasonpanel.more-above{-webkit-mask-image:linear-gradient(transparent,#000 40px);mask-image:linear-gradient(transparent,#000 40px)}
+  .showside>.steps .seasonpanel.more-above.more-below{-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 56px),transparent)}
+  .showside>.steps .seasons{display:flex;flex-direction:column;gap:8px;overflow:visible;margin:8px 0 0;padding:0}
+  .showside>.steps .seasons button,.showside>.steps .seasons button:has(.sposter){display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;row-gap:0;align-items:center;width:100%;min-height:0;padding:6px 8px 6px 6px;border-radius:var(--r);text-align:left;white-space:normal;flex:none}
+  .showside>.steps .seasons button:not(:has(.sposter)){grid-template-columns:minmax(0,1fr)}
+  .showside>.steps .seasons .sposter{display:block;grid-row:1/4;grid-column:1;width:44px;margin:0}
+  .showside>.steps .seasons button .sname{grid-column:2;font-size:14px;font-weight:600;line-height:1.2;align-self:end}
+  .showside>.steps .seasons button:not(:has(.sposter)) .sname,.showside>.steps .seasons button:not(:has(.sposter)) small,.showside>.steps .seasons button:not(:has(.sposter)) .sbar{grid-column:1}
+  .showside>.steps .seasons button small{grid-column:2;align-self:start;font-size:12px}
+  .showside>.steps .seasons .sbar{display:block;grid-column:2;height:4px;margin-top:5px;border-radius:99px;background:var(--bg2);overflow:hidden}
+  .showside>.steps .seasons .sbar i{display:block;height:100%;background:var(--ok)}
+  .showmain>.showtabs{--cols:4;width:min(calc(100% - 20px),640px);margin:0 0 16px 20px;border-radius:14px;position:sticky;top:calc(var(--topbar-h,55px) + 48px + 20px);z-index:5}  /* Cards / Settings stay in view while the episodes scroll, floating 20px below the back bar: the same gap as between the two columns. No solid strip above them: the episodes pass under the bars, as on every other page */
+  .showmain>.showtabs button.tab{border-radius:8px;display:inline-flex;align-items:center;gap:6px}
+  .showmain>.showtabs .xtab{display:inline-flex}
+  .showmain>.showtabs #showtab-settings{order:9}  /* Cards, Template, Posters, Settings */
+  .seasonhead{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
+  .seasonhead h2{margin:0;font-size:22px}
+  .eps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+}
+@media (min-width:2000px){.eps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* card editor: a long episode title wraps instead of being cut off; "Try again" stays on one line (under the text on a narrow screen) */
+.ed-head h2{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.4}
+.autonote button{flex:none;white-space:nowrap}
+@media (max-width:760px){.autonote{flex-wrap:wrap}.autonote>span{flex:1 1 100%}}
+
+/* === Design and poster layout (builder C) === */
+/* poster editor on a phone: the preview is about 240px wide and "Save poster" sits in a bar pinned above the tab bar (it is last in the
+   editor, so it stays at the bottom edge while the settings scroll) */
+@media (max-width:699px){
+  .peditor .pleft>.pstage{max-width:min(100%,240px,calc(100svh * .5 * 2 / 3))}
+  .peditor .pleft>.pactions{order:10;position:sticky;bottom:calc(60px + var(--safe-b));z-index:25;margin:8px -12px 0;padding:10px 12px;width:auto;max-width:none;justify-self:stretch;
+    background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-top:1px solid var(--line)}
+  .peditor .pleft>.pactions button{width:100%;min-height:44px}
+  /* the template editor's Save template / Update posters bar is pinned the same way: last in the editor, above the tab bar, never over the preview */
+  .peditor .pleft>.savebar{order:10;position:sticky;bottom:calc(60px + var(--safe-b));z-index:25;margin:8px -12px 0;padding:10px 12px;width:auto;max-width:none;justify-self:stretch;
+    border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);animation:none}
+  .peditor .pleft>.savebar button{min-height:44px}
+  /* a field or tab scrolled into view lands between the pinned poster and the pinned bar, not behind them */
+  html:has(.peditor){scroll-padding-top:calc(var(--topbar-h,55px) + 56px + 370px);scroll-padding-bottom:150px}
+}
+/* Design on an iPad (700 to 1279px): Card and Poster tabs in two panes: the list, and the selected template's preview and buttons */
+.tpldetail{display:none}
+@media (min-width:700px) and (max-width:1279px){
+  .tplpanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:20px;align-items:start}
+  .tplpanes>.tpldetail{display:flex;flex-direction:column;gap:10px;position:sticky;top:calc(var(--topbar-h,55px) + 12px);padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card2)}
+  .tplpic.big{display:block;width:100%;align-self:stretch}
+  .tplpic.big.cards{aspect-ratio:16/9}
+  .tplpic.big.posters{aspect-ratio:2/3;width:min(100%,220px);align-self:center}
+  .tpldname{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+  .tplacts2{gap:8px}
+  .tplacts2 button{flex:1 1 auto;min-height:44px;white-space:nowrap}
+  .tpldetail .danger{color:#ffb4b4;border-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+  .list.tpl li.sel:not(.tplgroup){background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:14px}
+}
+/* Design on a desktop (1280px and up): Card and Poster tabs are a gallery, 4 pictures across for cards and 6 for posters; Fonts is 3 across */
+@media (min-width:1280px){
+  .list.tpl.tplgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .list.tpl.tplgrid.posters{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #view:has(.list.fontlist) .designbody{max-width:none}
+  .list.fontlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .list.fontlist li.tplgroup{grid-column:1/-1}
+  .list.fontlist li:not(.tplgroup){display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;row-gap:4px;align-content:start;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  .list.fontlist li:not(.tplgroup):hover{background:var(--card2)}
+  .list.fontlist li:not(.tplgroup) .grow{display:contents}
+  .list.fontlist li .fonttitle{grid-column:1;grid-row:1;font-weight:600;overflow-wrap:anywhere}
+  .list.fontlist li > button.iconbtn{grid-column:2;grid-row:1}
+  .list.fontlist li > button.trashbtn{grid-column:3;grid-row:1}
+  .list.fontlist li .tplpic.fonts{grid-column:1/-1;grid-row:2;max-width:none;width:100%;margin:4px 0}
+  .list.fontlist li .fontfile{grid-column:1/-1;grid-row:3}
+  .list.fontlist li .fontuses{grid-column:1/-1;grid-row:4}
+}
+/* === end === */
+
+/* === Download images popup: one tickable row per season === */
+.dlseasons{display:grid;gap:8px;margin:12px 0;max-height:min(50vh,420px);overflow:auto;overscroll-behavior:contain;padding:8px;border:1px solid var(--line2);border-radius:var(--r);background-color:var(--bg2);
+  /* the framed box is the part that scrolls; a shadow at an edge shows there is more to scroll to (the cover layers hide it at the very top / bottom) */
+  background-image:linear-gradient(var(--bg2) 30%,transparent),linear-gradient(transparent,var(--bg2) 70%),linear-gradient(#0009,transparent),linear-gradient(transparent,#0009);
+  background-position:0 0,0 100%,0 0,0 100%;background-size:100% 22px,100% 22px,100% 10px,100% 10px;background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}
+.dlrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);min-height:52px;cursor:pointer}
+.dlrow>div{min-width:0}
+.dlrow .tickbox{flex:none;width:28px;height:28px}
+.dlrow .sc{color:var(--muted);font-size:13px}
+.dlagain{margin-bottom:4px;flex:none}
+/* === end === */
+
+/* === Choose a folder: on a phone the pop-up floats in the middle of the screen, not at the very bottom behind the browser bar === */
+@media (max-width:760px){
+  .modal:has(.folderlist){align-items:center;padding:16px 16px calc(96px + var(--safe-b,0px))}
+  .modal:has(.folderlist) .sheet{width:100%;max-width:100%;border-radius:14px;max-height:80vh}
+  .modal:has(.folderlist) .sheetfoot{border-radius:0 0 14px 14px}
+  /* Match shows to TV folders: same, in the middle of the screen */
+  .modal:has(.tvmatchhead){align-items:center;padding:16px 16px calc(16px + var(--safe-b,0px))}
+  .modal:has(.tvmatchhead) .sheet{width:100%;max-width:100%;border-radius:14px;max-height:80vh}
+  .modal:has(.tvmatchhead) .sheetfoot{border-radius:0 0 14px 14px}
+}
+/* === end === */
+
+/* === Poster editor on a phone: the picker runs edge to edge === */
+@media (max-width:699px){
+  .pseasons{margin:6px -12px 4px;padding:3px 12px 8px;scrollbar-width:none}
+  .pseasons::-webkit-scrollbar{display:none}
+  .pseason{width:60px}
+}
+/* === end === */
+
+/* plugins: the "Plugin: name" label next to anything a plugin added, and the Settings -> Plugins list */
+.plugtag{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;white-space:nowrap;vertical-align:middle}
+.swrow.nopoint{cursor:default}  /* a plugin row with no switch (waiting for a restart) */
+.plugrow .swrow{padding-bottom:6px}
+.plugdet{padding:0 14px 12px;display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px}
+.plugdet p{margin:0;overflow-wrap:anywhere}
+.plugadds{margin:0;padding-left:18px;color:var(--muted)}
+.plugname{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.plugname small{margin:0}
+.plugname .pill{margin:0}
+.ptabs .plugtag{display:block;margin:2px 0 0;white-space:normal;font-size:10px;padding:0 6px}
+/* "Uses the <name> plugin" under a template's name (lists, iPad pane, both editors); the warning form when the plugin is off or missing */
+.plugbadge{display:inline-block;max-width:100%;padding:1px 8px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.plugbadge.bad{border-color:var(--warn);color:var(--warn)}
+.plugbadge a{color:inherit;text-decoration:underline}
+.plugbadgerow{margin:0 0 8px;min-width:0}
+.plugbadgerow:empty{display:none}
+.gridhead .plugbadgerow{flex-basis:100%;margin:0}
+.gridhead .plugwarn{flex-basis:100%;margin:0 0 8px}
+.tplplug{display:block;min-width:0}
+.tplplug:empty{display:none}
+.plugna{margin:6px 0}
+.plugused{overflow-wrap:anywhere}
+.plugsafe{margin:0 0 12px}
+.plugsafewhy{margin:0 0 8px}
+.plugfp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;overflow-wrap:anywhere;word-break:break-all}
+.plugfpbtn{text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.plughints summary{cursor:pointer}
+.plughints ul{margin:6px 0}
+.plughints li{overflow-wrap:anywhere}
+
+/* === Card editor on a phone or an iPad held upright: the whole screen, not a sheet that leaves the page showing above it === */
+@media (max-width:1099px){
+  .modal.editing{padding:0;align-items:stretch}
+  .modal.editing .sheet{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border-width:0;padding-bottom:calc(18px + var(--safe-b,0px))}
+}
+/* === end === */
+
+/* === Template and Posters buttons under the show's header (phones and iPads); the desktop panel has its own === */
+.ptbtns{display:flex;gap:8px;margin:0 0 10px;order:2}
+.ptbtns>*{flex:1 1 0;justify-content:center;min-height:44px}
+@media (min-width:1280px){.ptbtns{display:none}}
+/* === end === */
+
+/* === Loading: a big spinner in the middle of the page; a poster shows no frame or text until it is drawn; a pop-up locks the page behind it === */
+.spin.big{width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;border-width:4px}
+.pageload{display:flex;align-items:center;justify-content:center;min-height:calc(100svh - var(--topbar-h,55px) - var(--tabbar-h,58px) - 120px)}
+.pstage.loading{background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:center}
+.pstage.loading>img{visibility:hidden}
+.pstage.loading::before{display:none}
+.pstage.loading>.stagespin{position:absolute;left:50%;top:50%;margin:-22px 0 0 -22px}
+html:has(#modal:not(.hidden)),body:has(#modal:not(.hidden)){overflow:hidden;overscroll-behavior:none}
+.modal,.modal .sheet{overscroll-behavior:contain}
+@media (max-width:760px){
+  .modal:has(.dlseasons){align-items:stretch;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+  .modal:has(.dlseasons) .sheet{display:flex;flex-direction:column;height:100%;max-height:100%;overflow:hidden}
+  .modal:has(.dlseasons) #modalBody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .modal:has(.dlseasons) .dlseasons{flex:1 1 auto;min-height:0;max-height:none;align-content:start}
+  .modal:has(.dlseasons) .sheetfoot{flex:none;position:static;margin:14px -18px -18px}
+}
+/* the poster pinned on a phone: it sits on a flat band of the page colour with the same soft shadow under it as the card template editor's pinned
+   preview (.adjview), so the settings fade out beneath it instead of being cut off. The band is a plain rectangle across the window (a shadow drawn
+   from the poster itself followed its rounded corners and showed as a curve), and the settings box has square corners and no outline. The poster is pinned 8px lower than the back bar ends (--pstick), so the band reaches 12px above the poster, up behind the back bar: otherwise that strip showed the settings scrolling past */
+@media (max-width:699px){
+  .peditor .pleft>.pstage{overflow:visible;box-shadow:none;clip-path:none}
+  .peditor .pleft>.pstage:not(.loading):not([aria-busy="true"])::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;width:100vw;margin-left:-50vw;top:-12px;bottom:-10px;background:var(--bg);box-shadow:0 10px 14px -12px #000}
+  .peditor .pleft>.pstage>img{border-radius:var(--r)}
+  .peditor .pleft>.pstage.held.pan{box-shadow:0 0 0 2px var(--accent),0 0 24px 6px #5b8cffaa}
+  .peditor .side{border-radius:0;border-width:0}
+  .peditor .side .tabs{border-radius:0}
+}
+.stage.waiting{background:var(--bg2);box-shadow:none}
+.stage.waiting>img,.stage.waiting>.gridlines{visibility:hidden}
+.stage.waiting>.stagespin{position:absolute;left:50%;top:50%;margin:-22px 0 0 -22px}
+/* === end === */
+
+/* Settings → API: one row per dev kit address; a long address scrolls inside its own row, never the page */
+.apirows{display:flex;flex-direction:column;gap:10px}
+.apirow{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}
+.apirow p{margin:0}
+.apihead{display:flex;align-items:center;gap:8px;max-width:100%;min-width:0}
+.apimeth{font-size:11px;font-weight:700;letter-spacing:.6px;padding:2px 7px;border-radius:8px;border:1px solid var(--line);color:var(--muted);flex:none}
+.apimeth.post{color:var(--accent);border-color:var(--accent)}
+.apipath{overflow-x:auto;white-space:nowrap;min-width:0;font-size:13px}
+
+.kitlist{margin:0 0 12px;padding-left:20px;display:grid;gap:6px;line-height:1.45}
+.kitcode{margin:12px 0 0;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:var(--bg)}
+.kitcode summary{cursor:pointer;font-weight:600;min-height:28px;display:flex;align-items:center}
+.kitcode pre{margin:8px 0 0;overflow:auto;max-height:340px;font-size:12px;line-height:1.5;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre}
+.kitpics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(220px,34%));gap:14px;align-items:start;margin:4px 0 0;max-width:820px}
+.kitpics figure{margin:0;display:grid;gap:6px}
+.kitpics img{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line)}
+.kitpics figcaption{color:var(--muted);font-size:13px;line-height:1.4}
+@media (max-width:560px){.kitpics{grid-template-columns:minmax(0,1fr)}.kitpics figure:nth-child(2) img{max-width:260px}}
+.kitpics figure.wide{grid-column:1/-1}
+/* Examples popup on Settings → API */
+.kitpics .picbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:var(--r)}
+.kitcode summary{list-style:none;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.kitcode summary::-webkit-details-marker{display:none}
+.kitcode summary::after{content:"Show code \25BE";color:var(--accent);font-size:14px;font-weight:500;white-space:nowrap}
+.kitcode[open] summary::after{content:"Hide \25B4"}
+.picview{position:fixed;inset:0;z-index:80;background:#000f;display:flex;flex-direction:column}
+.picbar{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.picscroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.picscroll img{display:block;width:1500px;max-width:none;height:auto}
+@media (max-width:760px){.modal:has(.kitpop) .sheet{max-height:calc(100dvh - env(safe-area-inset-top,0px) - 24px)}}
+
+/* guided tour (tour.js) */
+.tour-block{position:fixed;inset:0;z-index:9000;background:transparent;touch-action:none}
+.tour-pop{touch-action:none;overscroll-behavior:none}
+.tour-ring{position:fixed;z-index:9001;border-radius:14px;pointer-events:none;box-shadow:0 0 0 9999px rgba(5,7,12,.72),0 0 0 2px var(--accent),0 0 22px 2px rgba(91,140,255,.55);transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease,opacity .15s}
+.tour-ring.off{opacity:0}
+.tour-pop{position:fixed;z-index:9002;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 12px;box-shadow:0 18px 50px rgba(0,0,0,.6);color:var(--text)}
+.tour-pop h3{margin:6px 0 4px;font-size:18px}
+.tour-pop p{margin:0 0 12px;color:var(--text);font-size:15px;line-height:1.4}
+.tour-count{font-size:12px;color:var(--muted)}
+.tour-dots{display:flex;gap:5px;margin-top:6px}
+.tour-dots i{width:18px;height:4px;border-radius:2px;background:var(--line)}
+.tour-dots i.seen{background:#5b8cff80}.tour-dots i.on{background:var(--accent)}
+.tour-btns{display:flex;gap:8px;align-items:center}
+.tour-btns .grow{flex:1}
+.tour-btns button{white-space:nowrap;flex:0 0 auto;min-width:0;padding-left:16px;padding-right:16px;overflow:visible;text-overflow:clip}
+body.touring .bottomnav,body.touring .topbar{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.tour-ring{transition:none}}
+html.touring,body.touring{overflow:hidden;overscroll-behavior:none}
+
+.dlhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dlhead p{margin:12px 0}
+.dlall{flex:none}
+/* Design on a wide screen (1700px and up): the same picture sizes as at 1280px, with as many across as fit the page (so no empty strip on the right) */
+@media (min-width:1700px){
+  .list.tpl.tplgrid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+  .list.tpl.tplgrid.posters{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .list.fontlist{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+}
+
+.icrows{margin:10px 0 14px;border-top:1px solid var(--line)}.icrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.icrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bkgrid{display:flex;flex-direction:column;gap:18px;margin:12px 0 16px}.bkopt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}.bkopt p{margin:0}
+
+.logrow.more:hover{background:var(--card)}.logrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.logdetail{display:none;margin:0;font-size:13px;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px}
+.logdetail dt{color:var(--muted)}.logdetail dd{margin:0;overflow-wrap:anywhere}
+.logrow.open{flex-wrap:wrap}.logrow.open .logdetail{display:grid;flex:1 1 100%;padding-top:10px;margin-top:4px;border-top:1px solid var(--line)}
+
+.plugbento{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px;align-items:start;margin:0 0 18px}
+.plugbento .plugrow{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:4px 0 6px;min-width:0}
+.plugbento .plugrow .swrow{padding-top:12px}
+.plugsechead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logdetail dt:empty{visibility:hidden}
+.creditline{margin:0 0 6px;font-size:16px;font-weight:600}
+.creditlink img{height:24px;width:auto;max-width:100px;border-radius:8px;object-fit:contain;flex:none}
+.creditlink img.nocorner{border-radius:0}
+
+.btn.creditlink{padding:10px 16px;min-height:48px}
+@media (min-width:1280px){.creditlink img{height:34px;max-width:140px}.btn.creditlink{padding:12px 20px;min-height:64px}}
+.creditrow{gap:10px}
+.creditgroups{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),460px))}  /* Credits boxes: only as wide as they need, not across the page */
+.creditgroups .setgroup>.row:last-child{margin-top:auto}  /* link buttons sit at the bottom, so they line up across a row of boxes */
+.connsec{display:flex;align-items:center;gap:10px}.connicon{height:24px;width:auto;max-width:44px;flex:none;object-fit:contain}
+.setnav-logo{width:22px;height:22px;border-radius:8px;object-fit:contain}.setnav a.on .setnav-logo{box-shadow:0 0 0 1px #ffffff40}
+
+/* Settings text on a big desktop screen (1800px and up): about two pixels larger than on a laptop or tablet, because the same 12-14px text looks small on a 2560px-wide window.
+   Phones, tablets and laptops keep their sizes. Muted text keeps its 4.5:1 colour (only the size changes). */
+@media (min-width:1800px){
+  .setpage{font-size:16px}
+  .setpage input:not([type=checkbox]):not([type=radio]):not([type=range]),.setpage select,.setpage textarea{font-size:16px}
+  .setpage .sec,.setpage .setnav-h,.setpage .apimeth,.setpage .pill{font-size:13px}
+  .setpage .small,.setpage .muted.small,.setpage label,.setpage .setnav-note,.setpage .logat,.setpage .logcat,.setpage .chip,.setpage button.small,.setpage .ghost.small,.setpage .textlink,.setpage .setnav-cnt,.setpage option{font-size:14px}
+  .setpage dd,.setpage dt,.setpage code.apipath,.setpage .savebar-t,.setpage .infopop{font-size:15px}
+  .setpage .setnav-name{font-size:16px}
+  /* the Settings menu itself grows on a big screen: a wider column, larger icon boxes and more room between rows */
+  .setpage{grid-template-columns:340px minmax(0,1fr)}
+  .setpage .setnav a{padding:10px 12px;gap:14px}
+  .setpage .setnav-ic{width:38px;height:38px;border-radius:10px}.setpage .setnav-ic .ic svg{width:20px;height:20px}.setpage .setnav-logo{width:26px;height:26px}
+  .setpage .setnav-cnt{height:24px;min-width:24px}
+}
+
+
+/* One button shape (Tristan, 17 Dec 2026): every button looks like the Shows page's filter chips: full pill, 38px high (42px on phones),
+   14px text. Bars (tab bars, the bulk bar) stay bars with the same rounded ends. Not buttons, so not touched: switches, tick boxes, round
+   icon-only buttons, menu items, status tags. */
+:root{--btn-h:38px;--btn-r:999px}
+@media (max-width:760px){:root{--btn-h:42px}}
+button,.btn,.svchip,.svchip.sm,button.small,.dlgbtns button,.svmore button,.tplacts2 button,.peditor .pleft>.pactions button,.peditor .pleft>.savebar button{border-radius:var(--btn-r);min-height:var(--btn-h);padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px;font-size:14px}
+button.iconbtn,.btn.iconbtn{min-width:var(--btn-h);padding-left:8px;padding-right:8px}
+.showmain>.showtabs,.showmain>.showtabs button.tab{border-radius:var(--btn-r)}
+button.iconbtn,.btn.iconbtn{min-height:var(--btn-h)}
+.showside>.steps .seasons button,.showside>.steps .seasons button:has(.sposter){min-height:var(--btn-h);border-radius:var(--btn-r)}
+/* wide desktop: the season rows are a list with a poster, so they keep the normal corner radius (a full pill pushed the poster off the top-left corner) */
+@media (min-width:1280px){.showside>.steps .seasons button,.showside>.steps .seasons button:has(.sposter){border-radius:var(--r);align-items:start}.showside>.steps .seasons .sposter{align-self:start}.showside>.steps .seasons button .sname{align-self:center}}
+
+/* Back to top (boot.js): centred at the bottom, above the phone tab bar and the show page's pinned bar; under pop-ups and toasts */
+.totop{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:24px;z-index:35;height:44px;min-height:0;padding:0 20px 0 16px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-size:15px;font-weight:600;
+  background:var(--accent-fill);border:1px solid #ffffff40;color:#fff;box-shadow:0 10px 28px -6px #000c,0 0 0 1px #0006;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.totop .ic svg{width:18px;height:18px}
+@media (max-width:760px){.totop{bottom:calc(72px + var(--safe-b,0px))}}
+@media (max-width:1279px){body:has(.showwrap:not([data-tab=settings])) .totop{bottom:calc(68px + var(--tabbar-h,0px) + 12px + var(--safe-b,0px) + 8px)}}
+body:has(.bulkbar) .totop{bottom:calc(20px + 62px)}
+@media (max-width:760px){body:has(.bulkbar) .totop{bottom:calc(72px + 62px + var(--safe-b,0px))}}
+@media (max-width:1279px) and (min-width:761px){body:has(.showwrap:not([data-tab=settings])):has(.bulkbar) .totop{bottom:calc(68px + 12px + 8px + 62px + var(--safe-b,0px))}}
+@media (max-width:760px){body:has(.showwrap:not([data-tab=settings])):has(.bulkbar) .totop{bottom:calc(68px + 58px + 12px + 8px + 62px + var(--safe-b,0px))}}
+@media (prefers-reduced-motion:reduce){.totop,.totop.on{transition:none}}
+
+/* Design → Fonts: the Unused fonts button, switched on */
+button.unusedbtn.on{background:var(--warn);border-color:var(--warn);color:#241a00}
+
+/* Close (✕) buttons are always circles. At the end of the file so the shared button rules above (minimum height, pill radius, padding) don't stretch them. */
+.chip.on:has(>.closebtn.sm){display:inline-flex;align-items:center;gap:6px}
+
+/* THE close button (✕). Every close, dismiss or remove-this button uses class "closebtn" and nothing else sets its shape: always a circle, a fixed
+   size that never shrinks inside a flex row or column. "closebtn sm" is the small one inside a chip. Placement (sticky, margins) stays with the page. */
+button.closebtn{box-sizing:border-box;flex:none;width:36px;height:36px;min-width:36px;min-height:36px;max-width:36px;max-height:36px;padding:0;justify-content:center;align-items:center;border-radius:50%;line-height:1}
+button.closebtn.sm{position:relative;top:1px;width:22px;height:22px;min-width:22px;min-height:22px;max-width:22px;max-height:22px;border:0;background:transparent;box-shadow:none;color:inherit;font-size:11px}
+button.closebtn.sm:hover{background:#ffffff26;border:0}
+.lgoprog{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0a0b0f8c;z-index:3;line-height:1.3;cursor:progress}
+.lgoprog .box{width:max-content;min-width:min(260px,90vw);max-width:min(320px,90vw);flex:none;background:var(--card2);border:1px solid var(--line2);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);color:var(--text)}
+.lgoprog strong{display:block;font-size:14px}.lgoprog span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.lgoprog .bar{height:6px;margin-top:10px;position:relative}.lgoprog .bar i{position:absolute;width:40%;animation:lgoslide 1.3s ease-in-out infinite}
+@keyframes lgoslide{from{left:-40%}to{left:100%}}
+@media (prefers-reduced-motion:reduce){.lgoprog .bar i{animation:none;width:100%;opacity:.6}}

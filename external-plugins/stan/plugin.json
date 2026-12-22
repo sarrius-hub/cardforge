@@ -1,0 +1,21 @@
+{
+  "id": "stan",
+  "name": "Stan",
+  "version": "1.0",
+  "api": 1,
+  "provides": [
+    "Finds episode pictures on Stan."
+  ],
+  "changes": [
+    {
+      "version": "1.0",
+      "items": [
+        "First version."
+      ]
+    }
+  ],
+  "permissions": [
+    "network",
+    "data-files"
+  ]
+}

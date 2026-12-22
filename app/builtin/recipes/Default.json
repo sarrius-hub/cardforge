@@ -1,0 +1,84 @@
+{
+  "name": "Default",
+  "width": 1280,
+  "height": 720,
+  "overlays": [
+    {
+      "image": "v2-gradient.png",
+      "x": 0,
+      "y": 218,
+      "blend": "hard_light",
+      "opacity": 0.851,
+      "label": "gradient"
+    }
+  ],
+  "texts": [
+    {
+      "text": ".",
+      "label": "season_episode_dot",
+      "font": "Montserrat-ExtraBold",
+      "size": 22.5,
+      "tracking": 80,
+      "color": "#CFCFCF",
+      "caps": true,
+      "align": "center",
+      "x": 640.66,
+      "baseline": 639.8
+    },
+    {
+      "text": "episode {episode}",
+      "label": "episode",
+      "font": "Montserrat-Regular",
+      "size": 24.8,
+      "tracking": -5,
+      "word_spacing": 132,
+      "color": "#CFCFCF",
+      "caps": true,
+      "align": "left",
+      "x": 660.72,
+      "baseline": 647.24
+    },
+    {
+      "text": "Season {season}",
+      "label": "season",
+      "font": "Montserrat-SemiBold",
+      "size": 25.3,
+      "tracking": 15,
+      "word_spacing": 132,
+      "color": "#CFCFCF",
+      "caps": true,
+      "align": "right",
+      "x": 620.03,
+      "baseline": 646.85
+    }
+  ],
+  "title": {
+    "font": "BarlowCondensed-Bold",
+    "size": 80,
+    "tracking": 12,
+    "color": "#EBEBEB",
+    "caps": true,
+    "align": "center",
+    "x": 640.25,
+    "one_line": {
+      "baseline": 608.35
+    },
+    "two_lines": {
+      "baseline": 540.38,
+      "leading": 67.32
+    },
+    "max_width": 1120,
+    "min_scale": 0.6,
+    "shadows": [
+      {
+        "dx": 1.3,
+        "dy": 1.5,
+        "blur": 2.5,
+        "color": "#000000",
+        "opacity": 0.76,
+        "blend": "color_burn"
+      }
+    ]
+  },
+  "notes": "Built from Title Cards (Base).psd. Fonts: Barlow Condensed Bold (title), Montserrat SemiBold / ExtraBold / Regular (both SIL Open Font Licence)."
+}

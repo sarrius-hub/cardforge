@@ -1,0 +1,2829 @@
+{
+ "Backup Stills: another picture there: replaced, older differently-named files removed, alternates and neighbours kept [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Backup Stills: another picture there: replaced, older differently-named files removed, alternates and neighbours kept [season]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Stills/Season 01/S01E01.jpg -> still:a.jpg"
+   ],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": [
+    "BK/Test Show/Stills/Season 01/S01E01.png"
+   ]
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Backup Stills: none there yet: the picture is kept [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Backup Stills: none there yet: the picture is kept [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Backup Stills: the same picture is already there, left alone [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Backup Stills: the same picture is already there, left alone [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Backup folder doesn't exist yet: it is made, with its sub-folders, and the show remembers it [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/",
+    "BK/Test Show/Art/",
+    "BK/Test Show/Cards/",
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Fonts/",
+    "BK/Test Show/Posters/",
+    "BK/Test Show/Stills/",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "BK/Test Show/Template/",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": "Test Show"
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Backup folder doesn't exist yet: it is made, with its sub-folders, and the show remembers it [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/",
+    "BK/Test Show/Art/",
+    "BK/Test Show/Cards/",
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Fonts/",
+    "BK/Test Show/Posters/",
+    "BK/Test Show/Stills/",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "BK/Test Show/Template/",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [
+    "Created the Backup folder “Test Show” for this show."
+   ],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": "Test Show"
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Backup not set: nothing, no note [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Backup not set: nothing, no note [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Backup set but not reachable: a note, other places still written [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [
+      "Not saved to Backup: the folder isn't reachable."
+     ],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Backup set but not reachable: a note, other places still written [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [
+    "Not saved to Backup: the folder isn't reachable."
+   ],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [
+      "Not saved to Backup: the folder isn't reachable."
+     ],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Mediux Upload not set: nothing, no note [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Mediux Upload not set: nothing, no note [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Mediux Upload set but not reachable: a note, other places still written [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [
+      "Not saved to Mediux Upload: the folder isn't reachable."
+     ],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Mediux Upload set but not reachable: a note, other places still written [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [
+    "Not saved to Mediux Upload: the folder isn't reachable."
+   ],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [
+      "Not saved to Mediux Upload: the folder isn't reachable."
+     ],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Sonarr has a file but the video is missing on disk: TV skipped [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Sonarr has a file but the video is missing on disk: TV skipped [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Sonarr's file is outside TV Shows: TV skipped [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "Sonarr's file is outside TV Shows: TV skipped [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "a deleted episode template falls back to the show's (drawn for real) [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "a deleted episode template falls back to the show's (drawn for real) [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "an older <video>-thumb.jpg beside the video: the new <video>.jpg is written, the old stays [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "an older <video>-thumb.jpg beside the video: the new <video>.jpg is written, the old stays [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "card name starts with / (top of Backup and Mediux) [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show S01E01.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show S01E01.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show S01E01.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show S01E01.jpg",
+      "TV/Test Show/Season 01/Test Show S01E01.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show S01E01.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "/Test Show S01E01.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "card name starts with / (top of Backup and Mediux) [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show S01E01.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show S01E01.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show S01E01.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show S01E01.jpg",
+      "TV/Test Show/Season 01/Test Show S01E01.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show S01E01.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "/Test Show S01E01.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "card name with a sub-folder [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Cards/",
+    "BK/Test Show/Cards/Season 01/Cards/Test Show S01E01.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Cards/",
+    "MX/Test Show/Season 01/Cards/Test Show S01E01.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Cards/",
+    "TV/Test Show/Season 01/Cards/Test Show S01E01.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Cards/Test Show S01E01.jpg",
+      "TV/Test Show/Season 01/Cards/Test Show S01E01.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Cards/Test Show S01E01.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Cards/Test Show S01E01.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "card name with a sub-folder [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Cards/",
+    "BK/Test Show/Cards/Season 01/Cards/Test Show S01E01.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Cards/",
+    "MX/Test Show/Season 01/Cards/Test Show S01E01.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Cards/",
+    "TV/Test Show/Season 01/Cards/Test Show S01E01.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Cards/Test Show S01E01.jpg",
+      "TV/Test Show/Season 01/Cards/Test Show S01E01.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Cards/Test Show S01E01.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Cards/Test Show S01E01.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "changed design: the saved card is written over (same places) [auto]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg -> card[Pilot|crop]",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg -> card[Pilot|crop]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg -> card[Pilot|crop]"
+   ],
+   "created": [],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "changed design: the saved card is written over (same places) [season]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg -> card[Pilot|crop]",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg -> card[Pilot|crop]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg -> card[Pilot|crop]"
+   ],
+   "created": [],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "control for the case above: no episode template (drawn for real) [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "control for the case above: no episode template (drawn for real) [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "double episode: a single-episode still S01E01 is already in Backup Stills [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Part One.jpg = card[Part One + Part Two]",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Part One.jpg = card[Part One + Part Two]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Part One.jpg = card[Part One + Part Two]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01-E02",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Part One.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Part One.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Part One.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Part One.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "double episode: a single-episode still S01E01 is already in Backup Stills [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Part One.jpg = card[Part One + Part Two]",
+    "BK/Test Show/Stills/Season 01/S01E01-02.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Part One.jpg = card[Part One + Part Two]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Part One.jpg = card[Part One + Part Two]"
+   ],
+   "removed": [
+    "BK/Test Show/Stills/Season 01/S01E01.jpg"
+   ]
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01-E02",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Part One.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Part One.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Part One.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Part One.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "double episode: one card, named for both, its still kept as S01E01-02 [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Part One.jpg = card[Part One + Part Two]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01-02.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Part One.jpg = card[Part One + Part Two]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Part One.jpg = card[Part One + Part Two]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01-E02",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Part One.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Part One.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Part One.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Part One.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "double episode: one card, named for both, its still kept as S01E01-02 [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Part One.jpg = card[Part One + Part Two]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01-02.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Part One.jpg = card[Part One + Part Two]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Part One.jpg = card[Part One + Part Two]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01-E02",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Part One.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Part One.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Part One.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Part One.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "fall-back card matches the control (same files)": {
+  "same": true
+ },
+ "file changed outside CardForge: written over, no questions [auto]": {
+  "diff": {
+   "changed": [
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg -> card[Pilot]"
+   ],
+   "created": [],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "file changed outside CardForge: written over, no questions [season]": {
+  "diff": {
+   "changed": [
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg -> card[Pilot]"
+   ],
+   "created": [],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "logo-removed still: replaces the one in Backup's Stills [auto]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Stills/Season 01/S01E01.jpg -> still:nologo.jpg"
+   ],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "logo-removed still: replaces the one in Backup's Stills [season]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Stills/Season 01/S01E01.jpg -> still:nologo.jpg"
+   ],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "new card: every place [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "new card: every place [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "new card: only Backup [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 1,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "new card: only Mediux Upload [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 1,
+     "warnings": [],
+     "written": [],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": null,
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "new card: only TV Shows [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 1,
+     "warnings": [],
+     "written": [
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "no TV Shows folder set: refused even for Backup only [season]": {
+  "diff": {
+   "changed": [],
+   "created": [],
+   "removed": []
+  },
+  "has_saved_key": false,
+  "result": {
+   "errors": [
+    "Set the TV Shows folder first (Settings → Folders)."
+   ],
+   "saved": []
+  },
+  "saved": false,
+  "saved_file": null,
+  "saved_name": null,
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "no places given (every place) and none reachable: still marked saved [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [
+      "Not saved to Backup: the folder isn't reachable.",
+      "Not saved to Mediux Upload: the folder isn't reachable."
+     ],
+     "places": 0,
+     "warnings": [],
+     "written": [],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": null,
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "no places given (every place) and none reachable: still marked saved [season]": {
+  "diff": {
+   "changed": [],
+   "created": [],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [
+    "Not saved to Backup: the folder isn't reachable.",
+    "Not saved to Mediux Upload: the folder isn't reachable."
+   ],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [
+      "Not saved to Backup: the folder isn't reachable.",
+      "Not saved to Mediux Upload: the folder isn't reachable."
+     ],
+     "places": 0,
+     "warnings": [],
+     "written": [],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": null,
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "no still: refused [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [],
+   "removed": []
+  },
+  "error": "HTTP 400: S01E01: choose a still first",
+  "has_saved_key": false,
+  "saved": false,
+  "saved_file": null,
+  "saved_name": null,
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "no still: refused [season]": {
+  "diff": {
+   "changed": [],
+   "created": [],
+   "removed": []
+  },
+  "has_saved_key": false,
+  "result": {
+   "errors": [
+    "S01E01: choose a still first"
+   ],
+   "saved": []
+  },
+  "saved": false,
+  "saved_file": null,
+  "saved_name": null,
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "no video yet (placeholder), the show has no folder in TV Shows: TV skipped [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "no video yet (placeholder), the show has no folder in TV Shows: TV skipped [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 2,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "no video yet (placeholder), the show's folder exists in TV Shows [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "no video yet (placeholder), the show's folder exists in TV Shows [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "picked and already saved: saved again, identical bytes [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "picked and already saved: saved again, identical bytes [season]": {
+  "diff": {
+   "changed": [],
+   "created": [],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "places asked for, none of them reachable: nothing written, not marked saved [season]": {
+  "diff": {
+   "changed": [],
+   "created": [],
+   "removed": []
+  },
+  "has_saved_key": false,
+  "result": {
+   "errors": [
+    "Not saved to Backup: the folder isn't reachable.",
+    "Not saved to Mediux Upload: the folder isn't reachable."
+   ],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [
+      "Not saved to Backup: the folder isn't reachable.",
+      "Not saved to Mediux Upload: the folder isn't reachable."
+     ],
+     "places": 0,
+     "warnings": [],
+     "written": [],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": false,
+  "saved_file": null,
+  "saved_name": null,
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "show set to No titles: the card is the picture itself (drawn for real) [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "show set to No titles: the card is the picture itself (drawn for real) [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "show was reset after the card was made: the card file is still written over [auto]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot-thumb.jpg -> card[Pilot]"
+   ],
+   "created": [
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot-thumb.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "show was reset after the card was made: the card file is still written over [season]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot-thumb.jpg -> card[Pilot]"
+   ],
+   "created": [
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot-thumb.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "still file missing on disk: refused [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [],
+   "removed": []
+  },
+  "error": "HTTP 400: S01E01: not saved, its image file is missing. Choose the image again.",
+  "has_saved_key": false,
+  "saved": false,
+  "saved_file": null,
+  "saved_name": null,
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "still file missing on disk: refused [season]": {
+  "diff": {
+   "changed": [],
+   "created": [],
+   "removed": []
+  },
+  "has_saved_key": false,
+  "result": {
+   "errors": [
+    "S01E01: not saved, its image file is missing. Choose the image again."
+   ],
+   "saved": []
+  },
+  "saved": false,
+  "saved_file": null,
+  "saved_name": null,
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "the picture it was made from is the very file about to be replaced in Backup Stills [auto]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Stills/Season 01/S01E01.jpg -> still:nologo.jpg"
+   ],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "STILLS/997182d110cb5981b928.jpg = ORIGINAL",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": "STILLS/997182d110cb5981b928.jpg",
+  "z_folder": "Test Show"
+ },
+ "the picture it was made from is the very file about to be replaced in Backup Stills [season]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Stills/Season 01/S01E01.jpg -> still:nologo.jpg"
+   ],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "STILLS/997182d110cb5981b928.jpg = ORIGINAL",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": "STILLS/997182d110cb5981b928.jpg",
+  "z_folder": "Test Show"
+ },
+ "this card has No text (drawn for real) [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "this card has No text (drawn for real) [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Season 01/",
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "BK/Test Show/Stills/Season 01/",
+    "BK/Test Show/Stills/Season 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Season 01/",
+    "MX/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = <the drawn card>"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "two season folders, no card yet: the new folder is used [auto]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Series 01/",
+    "BK/Test Show/Cards/Series 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Series 01/",
+    "BK/Test Show/Stills/Series 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Series 01/",
+    "MX/Test Show/Series 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Series 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "two season folders, no card yet: the new folder is used [season]": {
+  "diff": {
+   "changed": [],
+   "created": [
+    "BK/Test Show/Cards/Series 01/",
+    "BK/Test Show/Cards/Series 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "BK/Test Show/Stills/Series 01/",
+    "BK/Test Show/Stills/Series 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Series 01/",
+    "MX/Test Show/Series 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Series 01/Test Show - S01E01 - Pilot.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "two season folders, the card in the new one [auto]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Cards/Series 01/Test Show - S01E01 - Pilot-thumb.jpg -> card[Pilot]"
+   ],
+   "created": [
+    "BK/Test Show/Stills/Series 01/",
+    "BK/Test Show/Stills/Series 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Series 01/",
+    "MX/Test Show/Series 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Series 01/Test Show - S01E01 - Pilot-thumb.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "two season folders, the card in the new one [season]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Cards/Series 01/Test Show - S01E01 - Pilot-thumb.jpg -> card[Pilot]"
+   ],
+   "created": [
+    "BK/Test Show/Stills/Series 01/",
+    "BK/Test Show/Stills/Series 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Series 01/",
+    "MX/Test Show/Series 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Series 01/Test Show - S01E01 - Pilot-thumb.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "two season folders: the card in the older one is written over [auto]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot-thumb.jpg -> card[Pilot]"
+   ],
+   "created": [
+    "BK/Test Show/Stills/Series 01/",
+    "BK/Test Show/Stills/Series 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Series 01/",
+    "MX/Test Show/Series 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot-thumb.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ },
+ "two season folders: the card in the older one is written over [season]": {
+  "diff": {
+   "changed": [
+    "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot-thumb.jpg -> card[Pilot]"
+   ],
+   "created": [
+    "BK/Test Show/Stills/Series 01/",
+    "BK/Test Show/Stills/Series 01/S01E01.jpg = still:a.jpg",
+    "MX/Test Show/",
+    "MX/Test Show/Series 01/",
+    "MX/Test Show/Series 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]",
+    "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg = card[Pilot]"
+   ],
+   "removed": []
+  },
+  "has_saved_key": true,
+  "result": {
+   "errors": [],
+   "saved": [
+    {
+     "code": "S01E01",
+     "notes": [],
+     "places": 3,
+     "warnings": [],
+     "written": [
+      "BK/Test Show/Cards/Season 01/Test Show - S01E01 - Pilot-thumb.jpg",
+      "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg"
+     ],
+     "z_created": ""
+    }
+   ]
+  },
+  "saved": true,
+  "saved_file": {
+   "path": "TV/Test Show/Season 01/Test Show - S01E01 - Pilot.jpg",
+   "sha_is_the_file": true,
+   "size_is_the_file": true
+  },
+  "saved_name": "Test Show - S01E01 - Pilot.jpg",
+  "still_original": null,
+  "z_folder": "Test Show"
+ }
+}

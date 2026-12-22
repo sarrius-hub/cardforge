@@ -1,0 +1,7 @@
+# Keys - keep on the NAS only
+.env
+# App data: settings, templates, fonts, Mediux folder - keep on the NAS only
+data/*
+!data/.gitkeep
+__pycache__/
+*.pyc
